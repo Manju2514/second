@@ -1,0 +1,30 @@
+Questions on Arrays and pointers
+---------------------------------
+1. What is an array
+2. List the types of array
+3. How to pass an array to a function
+4. How to return an array from a function
+5. List the advantages of array
+    a. Reduces variables
+    b. Accessing Array elements is easy and         faster
+    c. Array elements can be accessed randomly
+6. List the disadvantages of array
+    a. contineous memory
+    b. insertion and deletion of an element in an        array is tedius process
+
+7. What is a pointer
+8. What is the size of a pointer
+9. What is the size of an integer pointer on gcc compiler? 
+10. What is the size of an integer pointer on tc compiler? 
+11. What is wild pointer
+12. What is void pointer/generic pointer
+13. What is single, double and multiple pointer
+14. What is NULL pointer
+15. What is near pointer
+16. What is far pointer
+17. List the advantages of pointer
+18. List the applications of pointer
+
+------------------------------------------------
+
+

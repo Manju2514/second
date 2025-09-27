@@ -1,0 +1,403 @@
+1. Which is valid C expression? 
+a) int my_num = 100,000; 
+b) int my_num = 100000; 
+c) int my num = 1000; 
+d) int $my_num = 10000; 
+
+
+o/p : 
+b
+
+2. What is the output of this C code? 
+#include <stdio.h> 
+int main() 
+{ 
+     printf("Hello World! %d \n", x); 
+    return 0; 
+} 
+
+a) Hello World! x; 
+b) Hello World! followed by a junk value 
+c) Compile time error 
+d) Hello World! 
+
+o/p:
+c) Compile time error 
+
+
+3. What will happen if the below program is executed? 
+#include <stdio.h> 
+int main() 
+{ 
+int main = 3; 
+printf("%d", main); 
+return 0; 
+} 
+a) It will cause a compile-time error 
+b) It will cause a run-time error 
+c) It will run without any error and prints 3 
+d) It will experience infinite looping 
+
+o/p:
+-------
+c) It will run without any error and prints 3 
+
+
+4. What is the output of this C code? 
+#include  <stdio.h> 
+int main() 
+{ 
+   char chr; 
+   chr = 128;  //'A'  %d %c
+   printf("%d\n", chr); 
+return 0; 
+} 
+a) 128 
+b) -128 
+c) Depends on the compiler 
+d) None of the mentioned 
+
+o/p :
+----------
+-128
+
+Signed char : -128 to +127 
+
+127
+  +1
+------
+-128
+
+
+
+5.
+  #include <stdio.h> 
+  int main()
+  {
+      char  a=125;
+   
+       a=a+5;
+
+        pf("%d\n", a);
+ return 0;
+}
+
+o/p:  -126
+-------
+
+125
+  +1
+-----
+126
+
+125
+  +2
+------
+127
+
+125
+  +3
+------
+-128
+
+125
+  +4
+------
+-127
+
+125
+  +5
+------
+-126
+
+6.
+  #include <stdio.h> 
+  int main()
+  {
+     unsigned char  a=125;
+   
+       a=a+5;
+
+        pf("%d\n", a);
+ return 0;
+}
+
+o/p:
+------
+130
+
+
+7. 
+#include <stdio.h> 
+int main()
+{
+    int  a='A';  
+    char  b=65; 
+
+    char  b='65'; 
+
+    pf("%d\n", a);  // 65
+    pf("%c\n", a);  //A
+
+
+     pf("%d\n", b);  //65
+     pf("%c\n", b);  //A
+
+     b++;
+
+     pf("%d\n", b);  //66
+     pf("%c\n", b);  //B  66+32 => 98
+     pf("%c\n", b+32);  //b
+
+     pf("%c %d\n", 'b'-32);  //B 66
+
+return 0;
+}
+
+
+
+8.
+#include <stdio.h> 
+int  main()
+{
+    
+   int  a=10,20,30;
+
+    printf("%d\n", a);
+
+return 0;
+}
+
+o/p:
+-------
+Syntax Error
+
+9.
+#include <stdio.h> 
+int  main()
+{
+    
+   int  a;
+
+   a=10,20,30;
+
+    printf("%d\n", a);
+
+return 0;
+}
+     
+o/p:
+------
+10
+
+10.
+#include <stdio.h> 
+int  main()
+{
+    
+   int  a;
+
+   a=(10,20,30);
+
+    printf("%d\n", a);
+
+return 0;
+}
+
+o/p:
+------
+30
+
+11.
+#include <stdio.h> 
+int main()
+{
+
+    int  i=10;
+
+    pf("%d   %d   %d\n", i, sizeof(++i), i);
+
+return 0;
+}
+
+
+o/p:
+------
+10  4  10
+
+
+
+12.What is the output of this C code? 
+#include <stdio.h> 
+int main() 
+{ 
+printf("crazyfor\code\n"); 
+return 0; 
+} 
+a) crazyforcode 
+b) crazyfor 
+code 
+c) codeyfor 
+d) crazyfor 
+
+o/p:
+-------
+a.crazyforcode 
+
+
+13. Which among the following is NOT a logical or relational operator? 
+a) != 
+b) == 
+c) || 
+d) = 
+
+
+
+o/p :
+------
+= (Assignment operator)
+
+
+
+14. What is the output of this C code? 
+#include <stdio.h> 
+int main() 
+{ 
+   int a = 10; 
+   {
+
+
+   }
+   if (a == a--)   
+   printf("TRUE 1\t"); 
+   a = 10; 
+   if (a == --a)   
+   printf("TRUE 2\t"); 
+} 
+
+a) TRUE 1 
+b) TRUE 2 
+c) TRUE 1 TRUE 2 
+d) No output 
+
+o/p:
+-------
+TRUE1 and TRUE2
+
+
+15. The scope of an automatic variable is: 
+a) Within the block it appears 
+b) Within the blocks of the block it appears 
+c) Until the end of program 
+d) Both (a) and (b) 
+
+
+o/p:
+-----
+d
+
+
+
+16. Default storage class if not any is specified for a local variable, is auto 
+a) true 
+b) false 
+c) Depends on the standard 
+
+
+o/p:
+------
+a. true
+
+
+
+
+
+
+
+
+17. What is the output of this C code? 
+#include <stdio.h> 
+int main() 
+{ 
+int i=3; 
+switch(i) 
+{ 
+    default:printf("zero"); 
+    case 1: printf("one"); 
+      break; 
+    case 2:printf("two"); 
+       break; 
+    case 3: printf("three"); 
+    break; 
+} 
+} 
+a)zero    b)two     c)three     d)one 
+
+o/p:
+------
+Three
+
+
+18.What is the output of this C code? 
+#include <stdio.h> 
+main() 
+{ 
+int i; 
+printf("%d",scanf("%d",&i));  
+} 
+a)Compilation error       b)10        c)1         d)0
+
+o/p:
+--------
+1
+
+
+19. What is the output of this C code? 
+#include <stdio.h> 
+int main() 
+{ 
+int i; 
+char a[]="\0"; 
+   if(printf("%s\n",a)) 
+      printf("Ok here \n"); 
+      else 
+      printf("Forget it\n"); 
+}
+ 
+a)Ok here      
+b)Forget it      
+c)error  
+
+o/p:
+------
+Forget it  
+
+
+20. What is the output of this C code? 
+#include <stdio.h> 
+int main() 
+{ 
+    char p[ ]="%d\n"; 
+     p[1] = 'c'; 
+     printf(p,65); //printf("%c", 65);
+} 
+
+             or
+
+#include <stdio.h> 
+int main() 
+{ 
+    char p[ ]="%c\n"; 
+     p[1] = 'd'; 
+     printf("%s\n",p);
+     printf(p); //printf("%c", 65);
+} 
+
+a)Error 
+b)65         
+c)A             
+d)%d 
+
+o/p:
+------
+A

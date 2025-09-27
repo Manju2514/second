@@ -1,0 +1,342 @@
+#
+int b;
+int main()
+{
+   int a;
+   printf("%d\n", a);
+   printf("%d\n", b);
+
+return 0;
+}
+
+o/p:
+------
+GV
+ZERO
+----------------------------------------------------------------------------------------
+Storage Classes in C :
+------------------------
+It is name given to the memory location where a particular varibales or function 
+gets stored.
+
+
+Why Storage classes in c ?
+-----------------------------
+Increase the effiency of variable usage.
+
+
+Types of storage class :
+--------------------
+1. auto
+2. extern
+3. static
+4. register
+
+Features : 4 aspects of Storage class :
+----------------------------
+1. Location : 
+             ->Local varibales  : Stack segment
+             ->Global Variables : Data segment
+
+2. Initial value :
+             ->Local varibales  : Garbage value
+             ->Global Variables : Zero
+
+
+3. Scope: (Availability)
+             ->Local varibales  : local scope
+             ->Global Variables : Global scope
+
+4. Life :
+             ->Local varibales  : local life
+             ->Global Variables : global life
+
+-----------------------------------------------------------------------------------
+
+1. auto storage class :
+--------------------------
+variable is declared within a function and it is avilable for only that function is 
+called as local variable and All the local variables by default belong to auto storage 
+class.
+
+
+#
+int main()
+{
+       int a;
+  auto int a;
+  int auto a;
+
+return 0;
+}
+
+
+Location : Stack segment
+IV       : GV
+Scope    : local scope
+life     : local life
+
+
+#
+int a=100;   ----------->Program scope
+int main()
+{
+    int a=10;         
+    printf("%d\n", a);   // 10
+
+    int a=10;  --------------->Function scope
+    {
+        int a=5;
+        printf("%d\n", a); //5
+        a=a+5;      ---------------->Block scope
+        printf("%d\n",a); //10
+        a=a+2;
+        printf("%d\n",a);  //12
+        
+    }
+    
+    printf("%d\n", a);  // 10
+return 0;
+}
+
+Scope: 
+---------
+1. Program scope
+2. function scope
+3. block scope
+4. File scope.
+--------------------------------------------------------------------------------------
+2. extern storage class :
+---------------------------
+   
+By using "extern" keyword , a local variable can be made as extern storage class.
+
+Adv :
+--------
+Distributing the data in more than one file.
+
+
+p1.c
+------
+#
+#include "data.h"  //int a=10;
+#include "/home/shark_batch/cl-1/data.h"
+
+int main()
+{
+    extern int a;
+    int b=5,c;
+
+    c=a+b;
+    printf("%d\n",c);
+
+    fun();
+
+return 0;
+}
+
+
+data.h
+--------
+int a=10;
+fun()
+{
+    printf("HELLO\n");
+}
+
+
+o/p: 15
+     HELLO
+
+
+1.Location : Data segment
+2.IV       : ZERO
+3.Scope    : Global scope / File Scope
+4.life     : Global life
+
+NOTE :
+--------
+By default fun() belongs to extern storage class.
+-----------------------------------------------------------------------------------------
+3. Static Storage class :
+--------------------------
+ Making local variables life global. we use static storage class.  
+ By using "static" keyword , a local variables can be made belongs to static storage 
+         class.
+
+
+#
+int main()
+{
+    fun();
+    fun();
+    fun();
+    fun();
+
+return 0;
+}
+
+fun()
+{
+   int a=0;
+   ++a;
+   printf("%d\n", a);
+}
+
+o/p: 1
+     1
+     1
+     1
+
+
+#
+
+int main()
+{
+    fun();
+    fun();
+    fun();
+    fun();
+
+return 0;
+}
+
+fun()
+{
+   static int a=0;
+   ++a;
+   printf("%d\n", a);
+}
+
+
+o/p:
+-----
+   1 
+   2
+   3
+   4
+
+Location : Data segment
+IV       : Zero
+Scope    : Global scope
+Life     : Global life.
+
+---------------------------------------------------------------------------------------
+4. register storage class :
+------------------------------
+ -> Register are part of CPU
+ -> By using "register" keyword , a local variable made belongs to register storage 
+            class.
+
+Advanatge :
+-----------
+ -> Increase the speed of the program.[Fetching data from the register is faster than fetching the data from memory].
+
+Dis :
+-------
+we cannot read/scan the value.
+
+#
+int main()
+{
+    register int a;
+    scanf("%d",&a);
+
+return 0;
+}
+
+Location : CPU register
+IV       : Garbage
+Scope    : local scope.
+Life     : local life
+--------------------------------------------------------------
+
+ local              global            static
+-----------       ----------         ---------
+local scope       global scope       local scope
+local life        global life        global life
+
+---------------------------------------------------------
+
+Qualifiers :
+-------------
+ Are used to restrict the behaviour of data type.
+
+ 
+1. const   --->used to make the variable read only. 
+2. volatile.
+
+
+#
+int main()
+{
+   const int a=10;
+   printf("%d\n", a);   //10
+
+   a=a+5;           --------> a is read only
+   printf("%d\n", a);   //10
+  
+   printf("Enter the number\n");
+   scanf("%d", &a); --------> a is read only 
+
+   printf("%d\n", a);   //10
+
+return 0;
+}
+
+o/p: 10
+     ERROR
+--------------------------------------------------------------
+
+2. volatile. :
+      BY using "volatile" keyword , we can fetch data directly from memory.
+  
+For optimization of a time , compiler keeps copy of a variable in the available cpu 
+register and fetches the data from it.
+
+Due to this, any changes made on that variables may not reflect on the output screen
+--------------------------------------------------------------
+
+Storage class :        modifiers        qualifiers
+----------------   ----------------  ---------------
+1. auto               signed               const
+2. extern             unsigned             volatile
+3. static             short
+4. register           long
+
+data types        keywords 
+-----------      ----------
+int               goto , sizeof, continue,for ,break, else,  
+char              if , default, while, do, enum , struct ..etc
+float
+double
+
+--------------------------------------------------------------
+Questions on Storage classes in C :
+--------------------------------------
+1. What  is storage class. 
+2. Why storage class ?
+3. Name all the storage class.
+4. diff b/n auto and extern variables.
+5. diff b/n auto and static variables.
+6. diff b/n static and extern variables.
+7. diff b/n scope and life of a variables
+8. what is qualifiers ?
+9. name all the qulifiers.
+10. name  all the modifiers , qualifiers , keywords , data types .
+11. Advantage of register variables.
+12. Why extern storage class.
+13. what is static variables. and WHY?
+14. What is volatile variables.
+
+15. Default storage class of all local variables in c : auto
+16. Default storage class of fun in : extern
+17. Default storage class of Function parameters : auto
+18. Default storage class of all global variables : extern 
+
+19. What is static function :
+    ->Calling and definition of a function must be in same file.
+
+20. What is Global Function :
+    ->Calling in one file and definition another file.
+-------------------------------------------------------------

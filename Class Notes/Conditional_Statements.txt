@@ -1,0 +1,421 @@
+#
+int main()
+{
+   int a=10,b=5;
+
+   printf("%d\n", a&b);  //0
+   printf("%d\n", a|b);  //15
+   printf("%d\n", a^b); //15
+   printf("%d\n", a<<b); //320
+   printf("%d\n", a>>b); // 0
+   printf("%d %d\n", ~a,~b); // -11 -6
+   printf("%d %d\n", ~-a,~-b); // 9 4 
+
+return 0;
+}
+
+--------------------------------------------------------------
+Control Statements/ Decision making Statements :
+-------------------------------------
+
+if
+
+if-else
+
+nested if
+
+switch
+
+
+if :
+------
+->It's a Keyword.
+
+
+Syntax :
+-------------
+if(condition)
+{
+   int a=10;       //INVALID
+   //Statement/s;
+}
+
+
+
+Condition :
+-------------
+        Constants : 
+                    Ex : int a=10;
+ 
+                       if(10)   //T //VALID
+                       if(2.3)   //VALID
+                       if(-1)    //VALID
+                       if(0)     //FALSE
+
+        Variables :
+                       int a=5;
+                       if(a)  //T
+                       if(A)  //T
+                       if('A') //T
+
+        Expression :
+                        if(a>b)  //VALID
+                        if(a>b && b<c)  //VALID
+
+                       
+--------------------------------------------------------------
+
+#
+int main()
+{
+    int a=10,b,c;
+
+    if(a<10)
+    {
+      b=15;
+      c=10;
+    }
+    printf("%d %d\n",b,c);
+
+return 0;
+}
+
+o/p:
+-----
+ GV GV   
+
+
+
+#
+int main()
+{
+    int a=10,b,c;
+
+    if(a<10)
+    {
+      b=15;
+      c=10;
+      printf("%d %d\n",b,c);
+    }
+    
+
+return 0;
+}
+
+o/p:
+------
+NO ERROR NO OUTPUT
+
+
+#
+int main()
+{
+    int a=10,b,c;
+
+    if(a<=10)
+    {
+      b=15;
+      c=10;
+      printf("%d %d\n",b,c);
+    }
+    
+
+return 0;
+}
+
+o/p:
+-----
+15 10
+
+
+#
+int main()
+{
+    int a=10,b,c;
+
+    if(a<=10)
+      b=15;
+      c=10;
+      printf("%d %d\n",b,c);
+    
+
+return 0;
+}
+
+o/p:
+-------
+15 10
+
+#
+int main()
+{
+    int a=10,b,c;
+
+    if(a=10)
+    {
+      b=15;
+      c=10;
+      printf("%d %d\n",b,c);
+    }
+
+return 0;
+}
+
+o/p:
+-----
+
+15 10
+
+--------------------------------------------------------------
+if-else
+---------
+if(condition)
+{
+   statement/s;       //TRUE BLOCK
+}
+else
+{
+   statement/s;       //FALSE BLOCK
+}
+
+
+#
+int main()
+{
+    int age;
+    printf("ENter the age\n");
+    scanf("%d", &age);    //
+    
+    if(age>18 && age<100)
+    {
+       printf("Eligible for VOTE\n");       
+    }
+    
+    else
+    {
+        printf("NOT Eligible for VOTE\n");
+    }   
+
+return 0;
+}
+
+--------------------------------------------------------------
+//WAP to check entered character is vowel or not :
+
+#
+int main()
+{
+   char vowel;
+   printf("Enter a character\n");
+   scanf("%c", &vowel);
+
+   if(vowel=='a' || vowel=='e' || vowel=='i' || vowel=='o'||                           vowel=='u')
+   {
+      printf("Entered character is VOWEL\n");
+   }
+
+   else
+   {
+       printf("Entered character is NOT VOWEL\n");
+   }
+
+return 0;
+}
+
+-------------------------------------------------------------
+Lab Assignment :
+---------------------
+1. WAP to print "Male" if entered characterd is 'M' or 'm' and print "Female" if entered character is 'F' or 'f'  else print invalid character.
+2. WAP to read employee salary:
+  if sal >30000 7% bonus 
+  else if sal>=20000 and sal<=30000 5% bonus
+  if sal>=10000 and sal<=20000 3% bonus
+  else not eligible for bonus.
+3. WAP to find the biggest of two numbers.
+4. WAP to find the biggest of 3 numbers using Nested if.
+5. WAP to check entered number is even or odd.
+6. WAP to check entered year is leap year or not.
+--------------------------------------------------------------
+
+Nested if :
+--------------
+if(condition1)
+{ 
+   if(condition2)
+   {
+       Statement/s;
+   }
+   else
+   {
+      Statement/s;
+   }
+}
+else
+{
+    Statement/s;
+}
+
+--------------------------------------------------------------
+
+Switch :
+----------
+-> It's Keyword.
+-> Switch is a multi-way decision construct.
+-> Depending on the Expression matching the case,it branches            accordingly.
+-> Mainly used in MENU-DRIVEN PROGRAM.
+
+
+Syntax :
+-----------
+switch(expression)
+{
+    case label1 : 
+                   statement/s;
+                    break;
+    case label2:
+
+                  statement/s;
+                    break;
+   ..
+   ...
+    default :
+              statement/s;
+                    break;
+}
+
+--------------------------------------------------------------
+
+#
+int main()
+{
+    int regno=10,a;
+    char name[10]="UVAN";
+    char gen='M';
+    float fee=40000;
+
+   printf("1.NAME 2.GEN 3.REGNO 4.FEES 5.EXIT\n");
+   printf("Enter your choice\n");
+   scanf("%d", &a);
+ 
+   switch(a) 
+   {
+ 
+      case 1 :
+               printf("NAME=%s\n", name);
+                break;
+      case 2 :
+               printf("GEN=%c\n",gen);
+                 break;
+      case 3 : 
+               printf("REGNO=%d\n", regno);
+                  break;
+
+      case 4 : 
+                printf("FEES=%f\n", fees);
+                 break;
+      
+      case 5 :
+                exit(0);
+      
+      default :
+                printf("INVALID CHOICE\n");
+    }
+return 0;
+}
+
+--------------------------------------------------------------
+
+int main()
+{
+    int regno=10;
+    char name[10]="UVAN";
+    char gen='M',a;
+    float fee=40000;
+
+   printf("A.NAME B.GEN C.REGNO D.FEES E.EXIT\n");
+   printf("Enter your choice\n");
+   scanf("%c", &a);
+ 
+   switch(a) 
+   {
+ 
+      case 'A' :
+               printf("NAME=%s\n", name);
+                break;
+      case 'B' :
+               printf("GEN=%c\n",gen);
+                 break;
+      case 'C' : 
+               printf("REGNO=%d\n", regno);
+                  break;
+
+      case 'D' : 
+                printf("FEES=%f\n", fees);
+                 break;
+      
+      case 'E' :
+                exit(0);
+      
+      default :
+                printf("INVALID CHOICE\n");
+    }
+return 0;
+}
+
+-------------------------------------------------------------
+
+int main()
+{
+    int regno=10;
+    char name[10]="UVAN";
+    char gen='M',a;
+    float fee=40000;
+
+   printf("#.NAME @.GEN $.REGNO *.FEES &.EXIT\n");
+   printf("Enter your choice\n");
+   scanf("%c", &a);
+ 
+   switch(a) 
+   {
+ 
+      case '#' :
+               printf("NAME=%s\n", name);
+                break;
+      case '@' :
+               printf("GEN=%c\n",gen);
+                 break;
+      case '$' : 
+               printf("REGNO=%d\n", regno);
+                  break;
+
+      case '*' : 
+                printf("FEES=%f\n", fees);
+                 break;
+      
+      case '&' :
+                exit(0);
+      
+      default :
+                printf("INVALID CHOICE\n");
+    }
+return 0;
+}
+
+--------------------------------------------------------------
+
+NOTE :
+------
+-> switch, case, break, default are keyword.
+-> Expression must be INT or CHAR only
+-> default is optional.
+-> break is optional.
+
+--------------------------------------------------------------
+Lab Assignment:
+---------------------
+1.WAP to MENU-DRIVEN program to perform Calculator :
+   a. Addition
+   b. Subtraction
+   c. Multiplication
+   d. Division
+   e. Modulus.

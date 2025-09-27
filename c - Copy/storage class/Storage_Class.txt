@@ -1,0 +1,160 @@
+#
+int b;
+int main()
+{
+   int a;
+   printf("%d\n", a);
+   printf("%d\n", b);
+
+return 0;
+}
+
+o/p:
+------
+GV
+ZERO
+----------------------------------------------------------------------------------------
+Storage Classes in C :
+------------------------
+It is name given to the memory location where a particular varibales or function 
+gets stored.
+
+
+Why Storage classes in c ?
+-----------------------------
+Increase the effiency of variable usage.
+
+
+Types of storage class :
+--------------------
+1. auto
+2. extern
+3. static
+4. register
+
+Features : 4 aspects of Storage class :
+----------------------------
+1. Location : 
+             ->Local varibales  : Stack segment
+             ->Global Variables : Data segment
+
+2. Initial value :
+             ->Local varibales  : Garbage value
+             ->Global Variables : Zero
+
+
+3. Scope: (Availability)
+             ->Local varibales  : local scope
+             ->Global Variables : Global scope
+
+4. Life :
+             ->Local varibales  : local life
+             ->Global Variables : global life
+
+-----------------------------------------------------------------------------------
+
+1. auto storage class :
+--------------------------
+variable is declared within a function and it is avilable for only that function is 
+called as local variable and All the local variables by default belong to auto storage 
+class.
+
+
+#
+int main()
+{
+       int a;
+  auto int a;
+  int auto a;
+
+return 0;
+}
+
+
+Location : Stack segment
+IV       : GV
+Scope    : local scope
+life     : local life
+
+
+#
+int a=100;   ----------->Program scope
+int main()
+{
+    int a=10;         
+    printf("%d\n", a);   // 10
+
+    int a=10;  --------------->Function scope
+    {
+        int a=5;
+        printf("%d\n", a); //5
+        a=a+5;      ---------------->Block scope
+        printf("%d\n",a); //10
+        a=a+2;
+        printf("%d\n",a);  //12
+        
+    }
+    
+    printf("%d\n", a);  // 10
+return 0;
+}
+
+Scope: 
+---------
+1. Program scope
+2. function scope
+3. block scope
+4. File scope.
+--------------------------------------------------------------------------------------
+2. extern storage class :
+---------------------------
+   
+By using "extern" keyword , a local variable can be made as extern storage class.
+
+Adv :
+--------
+Distributing the data in more than one file.
+
+
+p1.c
+------
+#
+#include "data.h"  //int a=10;
+#include "/home/shark_batch/cl-1/data.h"
+
+int main()
+{
+    extern int a;
+    int b=5,c;
+
+    c=a+b;
+    printf("%d\n",c);
+
+    fun();
+
+return 0;
+}
+
+
+data.h
+--------
+int a=10;
+fun()
+{
+    printf("HELLO\n");
+}
+
+
+o/p: 15
+     HELLO
+
+
+1.Location : Data segment
+2.IV       : ZERO
+3.Scope    : Global scope / File Scope
+4.life     : Global life
+
+NOTE :
+--------
+By default fun() belongs to extern storage class.
+-----------------------------------------------------------------------------------------

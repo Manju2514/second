@@ -1,0 +1,15 @@
+Questions on structure and union
+---------------------------------
+1. What is a structure
+2. What is the diff b/n structure and array
+3. What is the diff b/n structure and union
+4. What is the diff b/n array and linked list
+5. What is the diff b/n structure padding and packing
+6. What is self referential structure
+7. What is bit field
+8. What is little endian and big endian
+9. write the syntax for (How to initialise) the member of a structure
+
+struct_vari_name.struct_memname=data;
+struct_pointer_name->structmembername=data;
+10. Solve 5 puzzles on bit field

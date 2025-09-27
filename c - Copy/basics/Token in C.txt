@@ -1,0 +1,156 @@
+Regno: 101      ------> int
+name : "Uvan" ------>Set of character (Strings)
+gen : 'M'       ------> Single char
+fees : 30000.000  ---->Float
+---------------------------------------------------------
+Token in C:
+--------------
+1. Constants.
+2. Variables.
+3. Keywords .
+------------------------------------------------------
+1.Constants : Doesn't vary (Throught the program it's remain                                          same).
+        a. Primary constants :
+                             *NUmber :
+                                      a. Integer
+                                      b. Floating
+                             *Character :
+                                      a. Single char
+                                      b. Set of char(Strings)
+        b. Secondary Constants :
+                  Ex : Array ,Pointers , Structures and                           unions.....etc
+
+--------------------------------------------------------------
+1. Number constants :
+--------------------------
+a. Integer Constants : Whole number
+--------------------------------
+     a. Number Can be +ve or -ve.
+     b. Atleast one digit.
+     c. No Decimal point is allowed.
+     d. Comma, space, and Special characters is not allowed                     between the digits.
+     e. Size : Depends on Compiler.
+ 
+       TC  : 16 bit : 2 bytes
+       GCC : 32 bit : 4 bytes 
+
+        8 bits = 1 byte
+        4 bits = nibble
+
+       GCC :                      TC :
+     ------------              -----------
+   1. Size : 4 Bytes         1. Size : 2 bytes
+   2. short int : 2 bytes    2. short int : 2 bytes
+   3. long int : 4 Bytes     3. long int : 4 bytes
+ 
+
+ex :
+      +5  //valid
+      -4  //valid
+      2.5 //invalid.
+      12,000 //invalid
+      34 000  //invalid
+      12@789 //invalid
+--------------------------------------------------------------b.Floating Constants : whole number with fractional point.
+-----------------------
+   a. Number can be +ve or -ve.
+   b. Atleast one digit.
+   c. Decimal point is Allowed.
+   d. Comma, space, special characters are not allowed b/w the                 digits.
+   e. Size : 4 BYTES. 
+
+     float : 4 Bytes.
+     long float (double) ---> 8 Bytes.
+     long long float (long double) --> 12/16 bytes.
+
+ex :
+-----
+     -8 //valid  //8.000000
+     -9.6 //valid
+      4.5 //valid
+--------------------------------------------------------------
+2. Character Constants :
+----------------------------
+  Size : 1 Bytes ===> 8 bits.
+
+   a. Signed characater : -128 to +127
+   b. unsigned character : 0 to 255
+
+a. Single character :
+-----------------------
+   Enclosed with '' quotes. 
+
+Ex :
+      'A' // valid
+      '1' //valid
+     'AB' //invalid
+
+65 --->'A'
+97 --->'a'
+48 -->'0'
+49 -->'1'
+
+b. Set of characters : Strings
+ ----------------------
+   Enclosed with "" quotes.
+
+  Ex: 
+       "HELLO" //valid
+       'ism'  //invalid
+        "A"   //valid
+
+NOTE :
+----------
+Every string contains '\0'(NULL) at the end of the String by default.
+'\0'-> Used for indicate End of the string.
+--------------------------------------------------------------
+ 2. Variables : 
+ -----------------  
+     To identify the constants in memory , we uses variables          that is nothing but variables/identifiers.
+
+   Rules :
+   ----------
+      a. Variable name must begin with characters.
+      b. Then it can contain numbers.
+      c. Then it can contain UNDERSCORE(_).
+      d. Comma,space,special charcters are not allowed.
+
+Ex :   
+
+    name //valid
+    name1 //valid
+    name2 //valid
+    1name //invalid
+    name_1 //valid
+    age_2  //valid
+    name 1  //invalid
+    name,1 //invalid
+--------------------------------------------------------------
+3. Keywords :
+---------------
+   RESERVED WORDS (FIXED WORDS)
+
+32 Keywords in C.
+
+int, char , float , double ---->Standard Data Types.
+short, long, signed,unsigned --->Modifiers
+if,else,for,while,do,sizeof,switch,case,default,break,auto,
+const,volatile...etc
+
+--------------------------------------------------------------
+Format Specifiers :
+---------------------
+1. int          : %d(Decimal) or %i
+2. short int    : %h
+3. Unsigned int : %u
+4. long int     : %ld
+5. Hexadecimal  : %x
+6. Octal        : %o
+
+7. float        : %f
+8. double       : %lf (long float)
+9. long double  : %Lf (Long Long float)
+
+10. char        : %c
+11. Set of char : %s (Strings)
+-------------------------------------------------------------

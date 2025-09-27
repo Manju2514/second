@@ -1,0 +1,53 @@
+Questions on Basics of C:
+---------------------------
+1. What is embedded c?
+2. List the characteristics of ANSI C
+3. WHat is the diff between ANSI C and EMB C
+4. List the data types in C
+5. List the tokens in C
+6. List the modifiers in C
+7. List some keywords
+8. List the types of operators
+9. What is precedence and assosiativity of an operator
+10. Name the operator which is also a keyword?
+11. Diff b/n break and continue
+12. Diff b/n while and do-while loop
+13. Diff b/n = and ==
+14. Diff b/n & and &&
+15. Diff b/n | and ||
+16. HOw many main() in one c program____________
+17. Return type of main() is __________
+18. return type of printf() ___________
+19. return type of scanf() ___________
+20. ________ function is used to read a string with spaces.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ANSI C (American National Standard Institute)

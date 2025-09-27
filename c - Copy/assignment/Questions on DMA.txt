@@ -1,0 +1,11 @@
+Questions on DMA:
+---------------------
+1. Drawbacks of SMA
+2. What is DMA
+3. Diff b/n SMA and DMA
+4. Diff b/n static array and dynamic array
+5. Diff b/n malloc() and calloc()
+6. How to destroy the memory
+7. How to modify the memory
+8. What is dnagling pointer
+9. What is memory leakage

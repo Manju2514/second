@@ -1,0 +1,237 @@
+1. #include<stdio.h>
+void main()
+{
+ int  a =11;
+printf("%d",printf(“HelloIsmHappyCo ding"));
+}
+
+o/p:
+-------
+HelloIsmHappyCo ding20
+
+
+
+2.int main() 
+{ 
+   int k=1; 
+    printf("%d == 1 is" "%s\n", k, k==1?"TRUE":"FALSE");
+return 0;
+}
+
+o/p:
+-----
+TRUE
+
+
+
+3.
+#include<stdio.h>
+#define loop while(26)
+int main() 
+{ 
+   while(26); 
+   printf("c-practise"); 
+return 0; 
+}
+
+
+o/p:
+------
+NO OUTPUT
+
+
+
+
+
+4.int main()
+{
+   int  i;
+
+   for(i=0;i<10;i++);
+     printf("%d", i);
+}
+
+o/p:
+------
+10
+
+
+
+
+
+
+5.#include<stdio.h>
+ int main() 
+{ 
+
+printf("%d",5.25); 
+return 0; 
+}
+
+o/p:
+------
+GV
+
+
+
+
+
+6.#include<stdio.h>
+ int main() 
+{ 
+   int a, b; 
+printf("%d",(scanf("%d%d",&a,&b))); //input value is (600  700)
+ return 0; 
+}
+
+o/p:
+-------
+2
+
+
+
+7.#include<stdio.h>
+ int main()
+{ 
+
+  float f=5.4; char str[]=“Hello Ism”;
+
+   printf(“%f%s”,);
+
+return 0;
+}
+
+o/p:
+------
+ERROR
+
+
+
+8.int main() 
+{
+   float a=3.15529; 
+  printf("%2.1f\n", a); 
+
+
+return 0;
+ }
+
+
+o/p:
+------
+3.2
+
+
+
+
+
+
+9.
+#include<stdio.h>
+ int main()
+{
+	printf(5+"facsimile\n");
+ return 0;
+}
+
+o/p:
+-------
+mile.
+
+
+
+
+
+
+
+10.#include <stdio.h>
+int main()
+{
+   int a=10, b=2, c;
+    printf("c= %d",a&b);
+return 0;
+}
+
+o/p: 2
+------
+
+1010
+0010
+--------
+0010  ->2
+
+
+
+
+11.#include<stdio.h>
+int main()
+{
+   int x, a=51,b=320;
+
+    x=a,b;
+
+   printf("%d",x);
+return 0;
+}
+
+
+o/p:
+-----
+51
+
+12.#include<stdio.h>
+int main()
+{
+   int x, a=51,b=320;
+
+    x=(a,b);
+
+   printf("%d",x);
+return 0;
+}
+
+
+o/p: 320
+
+
+13.#include<stdio.h>
+void main()
+{
+    printf("%d",printf(“HelloIsm”,”HappyCoding"));
+}
+
+o/p:
+------
+HelloIsm8
+
+
+
+
+
+14.#include<stdio.h>
+#define loop while(true)
+int main() 
+{ 
+   loop; 
+    printf("c-practise"); 
+
+
+return 0; 
+}
+
+o/p:
+------
+NO OUTPUT
+
+
+15.#include<stdio.h>
+ int main() 
+{ 
+printf("%c",5.00); 
+return 0; 
+}
+
+
+o/p:
+-------
+Undefined Behaviour.

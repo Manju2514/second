@@ -1,0 +1,194 @@
+Drawbacks of SMA : Static Memory Allocation.
+----------------------
+1. Memory size is fixed, during the compilation time.
+2.Cannot access Heap segment.
+
+DMA : Dynamic Memory Allocation.
+------------------------------
+   Allocates memory for a variable only as and when required during execution time.
+
+->DMA can be acheived using pointers along with library functions like malloc(), calloc(),realloc().
+-> DMA uses Heap Segment.
+-> Heap segment is uncleaned Area.
+-> Memory can be allocated when it's required and deallocated when it is no more required.
+
+Allocation : malloc(),calloc(),realloc().
+Deallocation : free().
+-----------------------------------------------
+1. malloc() : Memory Allocation
+-------------------
+    ->It is a library function used to allocate          the memory dynamically.
+    ->It allocates specified bytes of memory in      single contineous block from heap segment. 
+
+  syntax:
+  ---------
+ pointername =(void *)malloc(number of bytes to be created)
+
+  ex :
+        p=malloc(20);
+        p=malloc(21);
+        p=malloc(n*sizeof(int)); //where n is  number of elements. 
+
+
+-> On Successful, malloc() return the base address of the allocated memory or void *.
+-> void * need to type casted and used.
+-> On Failed, malloc() returns the NULL.
+-----------------------------------------------
+
+//Program-1 : malloc()
+
+#
+int main()
+{
+    int *P,n,i;
+
+    printf("ENter how many elements\n");
+    scanf("%d", &n);  //5
+
+    P=(int *)malloc(n*sizeof(int));
+
+    if(P==NULL)
+    {
+       printf("DMA Failed\n");
+         exit(1);  
+    } 
+
+    printf("ENter the %d elements\",n);
+    for(i=0;i<n;i++)
+    {
+        scanf("%d", &P[i]);
+    }
+    
+    printf("Elements are:\n");
+    for(i=0;i<n;i++)
+    {
+      printf("%d stored at %u address\n",P                     [i],&P[i]);
+    }
+    free(P);
+    //P=NULL;
+
+return 0;
+}
+
+
+NOTE:
+------
+exit(0) -> Sucessful termination
+exit(1) -> Unsuccessful(Forcefully) termination.
+
+Dangling pointer : Pointer is pointing to destroyed memory/Ghost Address.
+
+Memory Leakage : If we forgotten to destroyed memory, we cannot access it and we cannot free() it.
+
+free(): it is a library function , used to destroy the memory.
+
+----------------------------------------------
+
+2. realloc() : It is a library function, used to modify(Increase or Decrease) to previously allocated memory.
+
+  syntax:
+ ----------
+   pointer=(void *)realloc(pointer,newsize);
+
+
+
+#
+int main()
+{
+    int *P,n,n1,i;
+
+    printf("ENter how many elements\n");
+    scanf("%d", &n);  //5
+
+    P=(int *)malloc(n*sizeof(int));
+
+    if(P==NULL)
+    {
+       printf("DMA Failed\n");
+         exit(1);  
+    } 
+
+    printf("ENter the %d elements\",n);
+    for(i=0;i<n;i++)
+    {
+        scanf("%d", &P[i]);
+    }
+    
+    printf("Elements are:\n");
+    for(i=0;i<n;i++)
+    {
+      printf("%d stored at %u address\n",P                     [i],&P[i]);
+    }
+     
+  printf("Enter how many new elements you want\n");
+  scanf("%d", &n1); //3
+
+  P=(int *)realloc(P,(n+n1)*sizeof(int));
+
+   if(P==NULL)
+    {
+       printf("DMA Failed\n");
+         exit(1);  
+    } 
+
+  printf("Enter the %d new elements\n",n1);
+  
+   for(i=n;i<(n+n1);i++)
+    {
+        scanf("%d", &P[i]);
+    }
+
+   printf("All the elements are :\n");
+   for(i=0;i<(n+n1);i++)
+   {
+      printf("%d stored at %u address\n",P                     [i],&P[i]);
+   }
+   free(P);
+   P=NULL;
+
+return 0;
+}
+
+-----------------------------------------------
+3. calloc() : Cleaned Allocation
+--------------------
+It is a library function , used to allocate the memory for specified byte in a piece of block .
+
+    syntax:
+   ----------
+pointername=(void *)calloc(number of block, size of each block);
+-----------------------------------------------
+
+Diff b/n the malloc() and calloc() :
+---------------------------------------
+
+    malloc()                  calloc()
+   -----------               -----------
+1.It allocates the       1.It allocates the       specified number of     number of blocks of
+  bytes in a single       specified size 
+  contineous block from   contineously from 
+  heap segment.            heap segment.
+
+2.Allocated memory will   2. Allocated memory
+ be occupied with Garbage  will be occupied
+ value.                    with zero's by                               calloc()
+
+3. Single Arguement       3.Two Arguements.
+----------------------------------------------
+
+diff b/n the Static array and Dynamic array :
+--------------------------------------------
+
+   Static Array            Dynamic Array
+  --------------          ----------------
+1. Size is fixed during  1.Size is fixed but 
+   compilation time.      can be modified.
+
+2. Uses Stack segment    2.Uses Heap Segment.
+
+3. Compile time.         3. Execution time.
+
+-----------------------------------------------
+Lab Assignment :
+-----------------
+Allocate and Deallocate memory for Strings.

@@ -1,0 +1,138 @@
+Questions on Basics of C:
+---------------------------
+1. What is embedded c?
+2. List the characteristics of ANSI C
+3. WHat is the diff between ANSI C and EMB C
+4. List the data types in C
+5. List the tokens in C
+6. List the modifiers in C
+7. List some keywords
+8. List the types of operators
+9. What is precedence and assosiativity of an operator
+10. Name the operator which is also a keyword?
+11. Diff b/n break and continue
+12. Diff b/n while and do-while loop
+13. Diff b/n = and ==
+14. Diff b/n & and &&
+15. Diff b/n | and ||
+16. HOw many main() in one c program____________
+17. Return type of main() is __________
+18. return type of printf() ___________
+19. return type of scanf() ___________
+20. ________ function is used to read a string with spaces.
+
+ANSI C (American National Standard Institute)
+---------------------------------------------------------------------------------------
+Questions on Functions:
+--------------------------
+1. What is a function
+2. List the types of functions
+3. Adv of Lib functions
+    1. reduces the source code
+    2. portability
+4. Adv of user defined functions
+    1. Avoids code duplication
+    2. reusability of the code
+    3. modularity
+    4. easy to trace, debug and under stand 
+    
+5. Why function?
+   when we want to do the same task again and again but not contineously.
+
+6. Diff b/n local and global variables
+7. Diff b/n actual and formal args
+8. Diff b/n call by value and call by reference
+9. Diff b/n Iteration and recursion
+10. WHat is recursion
+11. A function can carry ________ number of args 
+12. A function can return ______ number of values
+13. main() __________
+14. ___________ calls the main() at ____________ time
+15. Actual args and formal args names can be same/different? YES
+16. Actual args and formal args data type can be different?  NO
+17. CHanges made on formal args will reflect on actual args in call by value method? NO
+18. List the draw backs of call by value method
+    1. CHanges made on formal args will not reflect on actual args 
+    2. cannot return more than one value.
+----------------------------------------------------------------------------------------
+Questions on Storage Classes in C:
+-------------------------------------
+1. Explain the memroy segments
+2. Name all the stoage classes
+3. Name all data types, modifiers, and some keywords
+4. Diff b/n auto and extern
+5. Diff b/n auto and static
+6. Diff b/n extern and static
+7. List the adv and dis adv of register variable
+8. What is volatile variable
+9. How to make the varialbe read only
+10. Default storage class of a local variable is ________.
+11. Default storage class of a function is _____
+12. Default storage class of a function parameter is ________.
+13. Default storage class of a global variable is __________.
+----------------------------------------------------------------------------------------
+Questions on Arrays and pointers
+---------------------------------
+1. What is an array
+2. List the types of array
+3. How to pass an array to a function
+4. How to return an array from a function
+5. List the advantages of array
+    a. Reduces variables
+    b. Accessing Array elements is easy and faster
+    c. Array elements can be accessed randomly
+6. List the disadvantages of array
+    a. contineous memory
+    b. insertion and deletion of an element in an array is tedius process
+
+7. What is a pointer
+8. What is the size of a pointer
+9. What is the size of an integer pointer on gcc compiler? 
+10. What is the size of an integer pointer on tc compiler? 
+11. What is wild pointer
+12. What is void pointer/generic pointer
+13. What is single, double and multiple pointer
+14. What is NULL pointer
+15. What is near pointer
+16. What is far pointer
+17. List the advantages of pointer
+18. List the applications of pointer
+----------------------------------------------------------------------------------------
+Questions on DMA:
+---------------------
+1. Drawbacks of SMA
+2. What is DMA
+3. Diff b/n SMA and DMA
+4. Diff b/n static array and dynamic array
+5. Diff b/n malloc() and calloc()
+6. How to destroy the memory
+7. How to modify the memory
+8. What is dnagling pointer
+9. What is memory leakage
+------------------------------------------------------------------------------------------
+Questions on structure and union
+---------------------------------
+1. What is a structure
+2. What is the diff b/n structure and array
+3. What is the diff b/n structure and union
+4. What is the diff b/n array and linked list
+5. What is the diff b/n structure padding and packing
+6. What is self referential structure
+7. What is bit field
+8. What is little endian and big endian
+9. write the syntax for (How to initialise) the member of a structure
+
+struct_vari_name.struct_memname=data;
+struct_pointer_name->structmembername=data;
+10. Solve 5 puzzles on bit field
+-------------------------------------------------------------------------------------
+Questions on CLA ,VAF and macro :
+---------------------------------
+1.What is Command line arguments
+2. What is variable argument function
+3. Waht is a macro
+4. Diff b/n macro and fun
+   Fun--> more time with less memory
+   macro -->less time with  more memory
+5. Solve 5 puzzles on #define 
+--------------------------------------------------------------------------------------

@@ -1,0 +1,116 @@
+//Demonstrate stack opeartion using union : LIFO,FILO
+
+#
+//#pragam pack(1);
+union U
+{
+      int a;      ---->4
+      struct s  ---->12 bytes
+      {
+             int x;      ->4
+             float y;  ->4
+             char z;  ->4
+      }S;
+};
+
+int main()
+{
+       union U U1;
+
+       U1.S.x=10;
+       U1.S.y=20.5;
+       U1.S.z='A';
+
+      printf("Z=%c\n Y=%f  X=%d\n",U1.S.z,U1.S.y.U1.S.x);
+
+       U1.a=200;
+
+      printf("%d\n",U1.a); //200
+
+return 0;
+}
+----------------------------------------------------------------------------
+Call by value using Strutures :
+------------------------
+
+#
+struct emp
+{
+      int emp_id;
+      char emp_name[15];
+      float sal;
+};
+
+//struct emp emp_details(emp);
+typedef struct emp emp;
+
+
+int main()
+{
+    emp EMP={101,"Uvan", 35000};
+    emp E1;
+
+     printf("NAME=%s ID=%d Sal=%f\n", EMP.emp_name,EMP.emp_id,EMP.sal);
+     
+   E1= emp_details(EMP);
+
+  printf("NAME=%s ID=%d Sal=%f\n", E1.emp_name,E1.emp_id,E1.sal);
+
+return 0;
+}
+ 
+emp emp_details(emp E)
+{
+    printf("NAME=%s ID=%d Sal=%f\n", E.emp_name,E.emp_id,E.sal);
+
+    E.emp_id=201;
+    E.emp_name="ANSARI";
+    E.sal=40000;
+
+     return E;
+}
+---------------------------------------------------------------------------
+Call by reference using Structure :
+------
+#
+struct emp
+{
+      int emp_id;
+      char emp_name[15];
+      float sal;
+};
+
+typedef struct emp emp;
+void emp_details(emp *);
+
+int main()
+{
+    emp EMP={101,"Uvan", 35000};
+
+     printf("NAME=%s ID=%d Sal=%f\n", EMP.emp_name,EMP.emp_id,EMP.sal);
+     
+    emp_details(&EMP);
+
+  printf("NAME=%s ID=%d Sal=%f\n", E1.emp_name,E1.emp_id,E1.sal);
+
+return 0;
+}
+ 
+void emp_details(emp *P)
+{
+    printf("NAME=%s ID=%d Sal=%f\n", P->emp_name,P->emp_id,p->sal);
+
+    P->emp_id=201;
+    P->emp_name="ANSARI";
+    P->sal=40000;
+}
+-----------------------------------------------------------------------------
+#define is used to renaming the Constants
+typedef is used to renaming the keywords
+
+#define ---> Pre-processing
+typedef --> compile time
+
+#define ---> no Termination (;)
+typedef -> we need to terminate(;)
+-----------------------------------------------------------------------------#define  loop1 while(1)

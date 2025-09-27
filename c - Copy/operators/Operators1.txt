@@ -1,0 +1,318 @@
+Increment(++) and Decrement(--) Opeartor : Unary
+--------------------------------------------
+
+     pre-Increment               Post increment
+   ------------------           ------------------- 
+       Ex : ++a                    a++
+            --a                    a--
+
+#
+int main()
+{
+   int a=10;
+
+   printf("%d\n",a);  //10
+   ++a;               ----->Pre-increment
+   printf("%d\n",a);  //11
+   a++;              ---->Post increment
+   printf("%d\n",a);  //12
+   --a;           ---->Pre-decrement
+   printf("%d\n",a);  //11
+   a--;          --->post-decrement
+   printf("%d\n",a);  //10
+
+return 0;
+}
+-----------------------------------------------------------
+
+#
+int main()
+{
+   int a=10;
+
+  printf("%d\n",a);  //10
+  printf("%d\n",++a); //11
+  printf("%d\n",a++); //11
+  printf("%d\n",a);   //12
+  printf("%d\n",--a); //11
+  printf("%d\n",a--); //11
+  printf("%d\n",a);  //10
+
+return 0;
+}
+
+--------------------------------------------------------------
+
+#
+int main()
+{
+   int a=10,b;
+
+   b=a++;
+
+   printf("A=%d B=%d\n",a,b);
+
+return 0;
+}
+
+o/p:
+-----
+A=11   B=10
+
+--------------------------------------------------------------
+
+#
+int main()
+{
+   int a=10,b;
+
+   b=++a;
+
+   printf("A=%d B=%d\n",a,b);
+
+return 0;
+}
+
+o/p:
+-----
+A=11  B=11
+
+-------------------------------------------------------------
+
+#
+int main()
+{
+   int a=10,b;
+
+   b=++a + ++a;
+
+   printf("A=%d B=%d\n",a,b);
+
+return 0;
+}
+
+o/p:
+-----
+A=12  B=23  --------------->TC
+A=12  B=24  --------------->GCC
+
+--------------------------------------------------------------
+
+#
+int main()
+{
+   int a=10,b;
+
+   b=++a + ++a + ++a;
+
+   printf("A=%d B=%d\n",a,b);
+
+return 0;
+}
+
+o/p:
+------
+A=13  B=36---->TC
+      B=37----->GCC
+-------------------------------------------------------------
+#
+int main()
+{
+   int a=10,b;
+
+   b=a++ + a++;
+
+   printf("A=%d B=%d\n",a,b);
+
+return 0;
+}
+
+o/p:
+-----
+A=12  B=21
+
+-------------------------------------------------------------
+
+#
+int main()
+{
+   int a=10,b;
+
+   b=a++ + a++ + a++;
+
+   printf("A=%d B=%d\n",a,b);
+
+return 0;
+}
+
+o/p:
+-----
+A=13  B=33
+-------------------------------------------------------------
+
+#
+int main()
+{
+   int a=10;
+
+   printf("%d %d %d %d %d\n",a++,--a,a,++a,a--);
+
+return 0;
+}
+
+o/p:
+------
+9 10 10 10 10
+-------------------------------------------------------------
+
+#
+int main()
+{
+   int a=10;
+
+   printf("%d %d %d %d %d\n",a--,++a,--a,a,a++);
+
+return 0;
+}
+
+o/p:
+-----
+11 10 10 10 10
+
+--------------------------------------------------------------
+
+Function :
+------------
+What ?
+Why?
+HOW?
+
+
+main(),printf(),scanf(),gets(),puts(),getchar(),putchar()..
+
+
+main()
+{
+
+
+
+}
+
+
+Area()
+{
+
+  //Statement/s;
+
+}
+
+What Function :
+------------------
+-> Self Contained Sub program.
+-> Set of Statements enclosed in a block and execute to get desired output.
+--------------------------------------------------------------
+Why Function: Advantage Function :
+--------------
+1. Modularity : Dividing large program into blocks.
+2. Avoids code duplication.
+3. Code Reusablity : Whenever we call the function uses same piece of code again and agian.
+4. Easy to understand , Trace and Debug.
+-------------------------------------------------------------
+Types of Function:
+-------------------
+1. Library/Pre-defined/In-Built Function :
+     a. Declartion : header files.
+     b. Call       : USER
+     c. Definition : inside header file 
+
+   1. Name and purpose of the function.
+   2. Syntax
+   3. header files.
+
+
+Adv :
+-------
+    -> Time.
+    -> Reduce the code size.
+    -> Portablity.
+
+
+2. User Defined Function : UDF
+     a. Declartion : USER
+     b. Call       : USER
+     c. Definition : USER
+
+
+     Two methods :
+     ---------------
+         a. Call by value.
+         b. Call by Reference.
+
+
+  a. Call by value : Calling this function by passing value of                                a variable.
+  b. Call by Reference : Calling this function by passing the                           address of a variable.
+
+ 
+a. Call by value :
+  ------------------
+     a. Function with Arguments and With return type : 11
+     b. Function with Arguements and without return type : 10
+     c. Function without arguements and with return type : 01
+     d. Function without arguments and without return type :00
+
+--------------------------------------------------------------
+
+How?
+
+Step1 :
+--------
+Declaration/prototype.
+
+
+returntype function_name(arguements list);
+
+
+ex :
+     void fun(); //00
+     void fun(int);  //10   
+     int  fun1();      //01
+     float sum(int,float,char);  //11   
+
+
+Step2 :
+---------
+Calling 
+
+
+function_name(Arguements list);
+
+
+Ex :
+     fun();
+     fun(10); 
+     fun1();
+     sum(10,20,30);
+
+
+Step-3 :
+---------
+Definition :
+
+returntype function_name(Arguements list)
+{
+
+   //Body of the Function.
+
+
+}
+
+Ex :
+
+float sum(int A,int B,int C)
+{
+    int sum;
+    sum=A+B+C;
+
+    return sum;
+}
+--------------------------------------------------------------

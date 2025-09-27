@@ -1,0 +1,87 @@
+3D Array :
+----------------
+#
+int main()
+{
+     int a[2][3][4];
+     int i,j,k;
+
+    //reading the elements from the USER
+    for(i=0; i<2; i++)   //matrix
+    {
+          for(j=0; j<3; j++)  //rows
+          {
+               for(k=0; k<4;k++)   //column
+               {
+                     scanf("%d", &a[i][j][k]);
+                }
+           }
+     }
+
+      for(i=0; i<2; i++)   //matrix
+    {
+          for(j=0; j<3; j++)  //rows
+          {
+               for(k=0; k<4;k++)   //column
+               {
+                     printf("%d ", a[i][j][k]);
+                }
+           }
+           printf("\n");
+     }
+
+      printf("Size=%d\n", sizeof(a));
+
+   printf("%u.....\n", a, &a,&a[0] , &a[0][0], (a+0), (a+0)+0 ,(*(a+0)+0), *(*(a+0)+0));
+  
+   printf("%u %u\n", a, a+1); //1000 1048
+
+   printf("%u %u %u\n",  (((a+0)+0)+1),  (((a+0)+1)+0), 
+(((a+0)+2)+0) );
+
+return 0;
+} 
+-----------------------------------------------------------------------------
+
+2-D char array :
+--------------------
+
+char a[10]="Ansari";    //valid
+char a[20]=" Lokesh Kumar";  //valid
+
+char a[30]={"Kaviya", "Pooja"}; //invalid
+
+char a[8][20]={"Ansari", "Lakshmi", "Lokesh","kavya","Pooja","Uvan","Judha","Prudhvi"};
+
+#
+int main()
+{
+     char a[8][20]={"Ansari", "Lakshmi", "Lokesh","kavya","Pooja","Uvan","Judha","Prudhvi"};        int i,j;
+
+    printf("Size=%d", sizeof(a));
+ 
+    for(i=0; a[i]!='\0'; i++)
+    {
+          printf("%s\n", a[i]);
+    }
+   
+    for(i=0; i<8; i++)
+    {
+          for(j=0; a[i][j]!='\0'; j++) //strlen(a[i][j])!='\0';
+          {
+                printf("%c", a[i][j]);
+          }
+          printf("\n");
+    }
+
+return 0;
+}
+-----------------------------------------------------------------------------
+Lab Assignments :
+-----------------------------
+1.WAP to read the string from user and toggle the letters
+
+i/p:
+ANsaRI
+o/p:
+anSAri

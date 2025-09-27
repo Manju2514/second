@@ -1,0 +1,243 @@
+Pointers:
+------------
+ Pointer is a variable , which holds the address of another variable.
+
+How ?
+------
+
+declaration :
+
+datatype *variablename;
+
+  ex : 
+   int *p;    //p is a variable int address
+   char *q;   //char pointer
+   float *r;  //float pointer
+
+  size of a pointer : Depends on compiler
+    GCC -> 4 bytes.
+    TC  -> 2 Bytes.
+  
+  sizeof(p); // 4 bytes %u
+  sizeof(q); // 4 bytes
+  sizeof(r); // 4 bytes
+
+  sizeof(*p); // 4
+  sizeof(*q); // 1
+  sizeof(*r); // 4
+
+-----------------------------------------
+Initialisation :
+--------------
+  
+ pointername = &variablename ;
+----------------------------------------
+
+#
+int main()
+{
+   int *p;  //declaration
+   int a=10;
+
+   p=&a;
+
+   printf("%u\n",&a); //1000
+   printf("%u\n",p); //1000
+   printf("%d\n",a); //10
+   printf("%d\n",*p); //10
+
+return 0;
+}
+-------------------------------------------------------
+#
+int main()
+{
+   int *p;  //declaration 
+   int a=10;
+
+   p=&a;
+
+   printf("%u\n",&a); //1000
+   printf("%u\n",p); //1000
+   printf("%d\n",a); // 10
+   printf("%d\n",*p); //10
+
+return 0;
+}
+------------------------------------------
+NOTE :
+-------
+Wild pointer : Uninitiliased pointer which           holds invalid address.
+-----------------------------------------
+Wild pointer : Generates the RTE:
+----------------------------------------
+#
+int main()
+{
+   int *p,a=10;
+
+   printf("%d\n", *p); //20
+
+return 0;
+}
+
+RUN TIME ERROR : Segmentation fault
+-----------------------------------------
+#
+int main()
+{
+   int *p;
+   int a=10,b;
+
+   p=&a;
+
+   printf("%d\n", a); //10
+   printf("%d\n",*p); //10
+
+   b=*p+5;
+  
+   printf("%d\n", b); //15
+   printf("%d\n",a);  //10
+
+   b=p+5;  //1000 + 5
+
+   printf("%d\n", b); //1020
+
+return 0;
+}
+-----------------------------------------
+
+#
+int main()
+{
+   int a=10,b=20,c=30;
+   int *p,*q,*r;
+
+   p=&a;
+   q=&b;
+   r=&c;
+   
+  c= p+q; //3217658965  3217658945 :SYNTAX ERROR             
+   c= p-q; //SYNTAX ERROR
+   c= p*q; //SYNTAX ERROR
+   c= p/q; //SYNTAX ERROR
+
+   printf("%d\n", c);
+
+return 0;
+}
+-----------------------------------------
+NOTE : +, -,*,/ of two pointer is invalid.
+------------------------------------------
+
+#
+int main()
+{
+   int a=10,b=20,c=30;
+   int *p,*q,*r;
+
+   p=&a;
+   q=&b;
+   r=&c;
+
+   *r=*p + *q; //30 (a+b)
+
+   printf("%d\n", c); //30
+
+return 0;
+}
+-----------------------------------------
+
+#
+int main()
+{
+   int a=10;
+   float b=2.3;
+  
+   int *p;
+
+   p=&a;
+
+   printf("%u\n", p); //1000
+   printf("%d\n", *p); //10
+
+   p=&b;  //ERROR
+
+   printf("%u\n", p); 
+   printf("%f\n", *p); 
+
+return 0;
+}
+
+
+Generic pointer / void poiner :
+---------------------------------
+#
+int main()
+{
+   int a=10;
+   float b=2.3;
+  
+   void *p; // Generic pointer
+
+   p=&a;
+
+   printf("%u\n", p); //1000
+   printf("%d\n", *(int *)p); //10
+
+   p=&b;  
+
+   printf("%u\n", p); //5000
+   printf("%f\n", *(float *)p); //2.3
+
+return 0;
+}
+------------------------------------------------------
+#
+int main()
+{
+   int a=10;
+   int *p,**q,***r;
+
+   p=&a;
+   q=&p;
+   r=&q;
+
+printf("%u...\n", &a, p, *q,**r); //1000 1000 1000 1000
+
+printf("%d..\n",a,*p, *(*q), *(*(*r))); 10 10 10 10\
+
+return 0;
+}
+
+NOTE :
+-------
+p -> Single pointer
+q -> Double pointer
+r -> Multi pointer
+------------------------------------------------------
+#
+int main()
+{
+   int a=10;
+   int *p;
+
+   p=&a;
+
+   printf("%d\n",a); //10
+   printf("%u\n",p); //1000
+
+                    p++;      *p++   (*p)++  ++p   ++*p
+ 
+   printf("%u\n", p); //1004  1004    1000   1004  1004 
+   printf("%d\n", a); //10     10      11     11    12
+
+return 0;
+}
+
+
+p++ == *p++      //same
+*p++ == (*p)++  //not same //add==val
+++p == ++*p     //not same
+++*p == ++(*p);  //same.
+-------------------------------------------------------

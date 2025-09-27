@@ -1,0 +1,178 @@
+WAP to convert String to INT : ASCII to INT
+
+#
+int main()
+{
+      int i, num=0; 
+      char str[10];
+
+     printf("ENter the Number\n");
+     scanf("%s", str);
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+           num = num*10 + (str[i]-'0');   // '1'   //49 - 48  =>1
+    }
+
+   printf("Integer = %d\n", num);
+
+return 0;
+}
+
+------------------------------------------------------------------------------------------------------
+
+WAP to convert String to FLOAT : ASCII to Float
+
+#
+int main()
+{
+      int i, num=0; 
+      char str[10];
+      float num1=0,y=1;
+
+     printf("ENter the Number\n");
+     scanf("%s", str);
+
+    for(i=0; str[i]!='.'; i++)
+    {
+           num = num*10 + (str[i]-'0');
+    }
+
+   printf("Integer = %d\n", num);
+
+    i++;
+    for(; str[i]!='\0'; i++)
+    {
+        y=y/10;                //0.1      0.01      0.001
+       num1= num1+y * (str[i]-'0');      //0+0.1*5=>0.5    //0.5+0.01 * 6 =>0.5+0.06                                                                                                                   =>0.56
+    }
+    printf("Float = %f\n", num+num1);
+
+return 0;
+}
+
+------------------------------------------------------------------------------------------------------
+WAP to set_bit , clear_bit and toggle bit:
+
+#include <stdio.h>
+#include <stdlib.h>
+int main()
+{
+      int num, set_bit, clear_bit, toggle_bit ,i ,var , choice;
+
+      printf("ENter the number\n");
+      scanf("%d", &num);
+
+      for(i=31; i>=0; i--)
+      {
+            var = num & (1<<i);
+ 
+            if(var ==0)
+            {
+                     printf("0");
+            }
+            else
+             {
+                   printf("1");
+             }
+     }
+
+  while(1)
+  {
+     printf("\n1.Set bit   2. Clear bit   3. Toggle bit   4. exit\n");
+     scanf("%d", &choice);
+
+    switch(choice)
+    {
+             case 1 : 
+                          printf("ENter the which bit u need to set\n");
+                          scanf("%d",  &set_bit);   //3
+
+                            num = num | (1<<set_bit);
+
+                            for(i=31; i>=0; i--)
+                           {
+                                     var = num & (1<<i);
+ 
+                                      if(var ==0)
+                                     {
+                                           printf("0");
+                                     }
+                                      else
+                                    {
+                                           printf("1");
+                                      }
+                              }
+
+                              break;
+
+            case 2 : 
+                            printf("ENter the which bit u need to clear\n");
+                          scanf("%d",  &clear_bit);   //3
+
+                            num = num & ~ (1<<clear_bit);
+
+                            for(i=31; i>=0; i--)
+                           {
+                                     var = num & (1<<i);
+ 
+                                      if(var ==0)
+                                     {
+                                           printf("0");
+                                     }
+                                      else
+                                    {
+                                           printf("1");
+                                      }
+                              }
+
+                              break;
+
+        case 3 :
+                          printf("ENter the which bit u need to toggle\n");
+                          scanf("%d",  &toggle_bit);   //3
+
+                            num = num ^ (1<<toggle_bit);
+
+                            for(i=31; i>=0; i--)
+                           {
+                                     var = num & (1<<i);
+ 
+                                      if(var ==0)
+                                     {
+                                           printf("0");
+                                     }
+                                      else
+                                    {
+                                           printf("1");
+                                      }
+                              }
+
+                              break;
+
+        case 4 :
+                        exit(0);
+   }
+  }
+}
+
+------------------------------------------------------------------------------------------------------
+
+Ouestions on Basics of C :
+-------------------------------------
+1. What EMBC ?
+2. list the characterstics of ANSI C?
+3. List all data types in C?
+4. list all modifiers in C?
+5. list the token in C?
+6. List all the keywords in C?
+7. diff b/n the = and ==
+8. diff b/n the & and &&
+9. diff b/n the | and ||
+10. what is precendence and Associativity .
+11. List the opeartors in C?
+12.  How many main() in one c program _____
+13. return type of printf() ____
+14.  return type of scanf() ____
+15. return type of main() _______
+16.  _____ function is used to read the string along with space.

@@ -1,0 +1,256 @@
+Structure :
+--------------
+-> It is collection of dis-similar data type (Hetrogeneous)
+-> It is User derived data type.
+-> It is a Template.
+
+Declaration of a Structure :
+------------------------------
+
+struct sturucturename
+{
+    datatype variable1;
+    datatype variable2;
+    datatype variable3;     //Structure member
+    datatype variable4;
+    ....
+};
+
+
+  ex :
+        struct student
+        {
+             int regno;
+             char gen;
+             char name[20];
+             float fee;
+        };
+
+struct --> keyword
+sturucturename  ---> variables/Identifiers
+
+
+NOTE :
+-------
+Structure members cannot be Accessed or initialised directly.
+
+
+Definition of a Structure :
+-----------------------------
+struct structurename structurevariablename.
+
+  ex :
+        struct student S1;
+
+      S1.regno=101;
+
+Note :
+-------
+Structure members can be Accessed and Iniliased using structurevariablename with dot(.) opeartor.
+-------------------------------------------------------------
+
+
+#pragma pack(1);
+struct student
+{                       Structure packing   Structure Padding
+                        -----------------  ------------------
+  int regno; ------------> 4            ------> 4
+  char gen;  ------------> 1            ------> 4
+  char name[20]; -------->20            ------> 20
+  float fee; ------------> 4            ------>  4
+                         --------              ------
+                          29 bytes              32 Bytes
+                         ----------            ---------
+};
+
+-------------------------------------------------------------
+Note :
+--------
+Structure Padding :  For Optimisation of a time, compiler                           allocates memory in terms of multiple 
+                        of 4.
+
+Structure Packing : By using #pragma pack(1) or __attribute_                     ((_packed_)),User can explicitly inform 
+                    to reserve the memory for the structure                      memory only as much as it is needed.
+-------------------------------------------------------------
+//Demonstrate the pack :
+--------------------------
+#
+#pragma pack(1)
+
+struct student
+{
+    int regno;
+    int age;
+    char name[15];
+    char gen;
+    float fee;
+};
+
+int main()
+{
+   struct student S1={101, 25,"Lokesh",'M',35000};
+
+   printf("Size=%d\n", sizeof(S1)); //28 bytes
+
+   printf("NAME=%s GEN=%c AGE=%d REGNO=%d FEES=%f\n",               S1.name,S1.gen,S1.age,S1.regno,S1.fee);
+
+return 0;
+}
+--------------------------------------------------------------
+
+#
+#pragma pack(1)
+
+struct student
+{
+    int regno;
+    int age;
+    char name[16];
+    char gen;
+    float fee;
+};
+
+int main()
+{
+   struct student S1;
+
+   printf("Enter the regno,age,name,fee,gen\n");
+   scanf("%d%d%s%f", &S1.regno,&S1.age,&S1.name,&S1.fee);
+
+   __fpurge(stdin);
+   scanf("%c",&S1.gen);
+
+   printf("NAME=%s GEN=%c AGE=%d REGNO=%d FEES=%f\n",                S1.name,S1.gen,S1.age,S1.regno,S1.fee);
+
+return 0;
+}
+
+--------------------------------------------------------------
+//Array of structure :
+-------------------------
+
+#
+
+struct student
+{
+    int regno;
+    int age;
+    char name[16];
+    char gen;
+    float fee;
+};
+
+int main()
+{
+   struct student S1[5];
+    int i; 
+
+   printf("Enter 5 Student Details :\n");
+   for(i=0; i<5; i++) 
+   {
+     scanf("%d%d%s%f", &S1[i].regno,&S1[i].age,&S1[i].name,&S1[i].fee);
+  
+      __fpurge(stdin);
+      scanf("%c",&S1[i].gen);
+   }
+
+   printf("%d Students details are:\n", ++i);
+   for(i=0;i<5;i++)
+   {
+      printf("NAME=%s GEN=%c AGE=%d REGNO=%d FEES=%f\n",                S1[i].name,S1[i].gen,S1[i].age,S1[i].regno,S1[i].fee);
+   }
+
+return 0;
+}
+    
+--------------------------------------------------------------
+//Structure pointer or DMA Structure
+--------------------------------------------
+#
+struct student
+{
+    int regno;
+    int age;
+    char name[16];
+    char gen;
+    float fee;
+};
+
+
+int main()
+{
+    struct student *s[5];
+
+    s=(struct student *)malloc(sizeof(struct student))
+
+    if(s==NULL)
+    {
+        printf("DMA Failed\n");
+          exit(1);
+    }
+
+   printf("Enter the regno,age,name,fee,gen\n");
+   scanf("%d%d%s%f", &S1->regno,&S1->age,&S1->name,&S1->fee);
+
+   __fpurge(stdin);
+   scanf("%c",&S1->gen);
+
+   printf("NAME=%s GEN=%c AGE=%d REGNO=%d FEES=%f\n",                S1->name,S1->gen,S1->age,S1->regno,S1->fee);
+
+    free(s);
+    s=NULL;
+
+return 0;
+}
+--------------------------------------------------------------
+//Nested Structure:
+--------------------
+
+#
+struct student     //outer structure
+{
+    int regno;
+    int age;
+    char name[16];
+    struct course    // inner structure
+    {
+       char cou_name[20];
+       int duration;
+       float fees;
+    }C;
+
+}S;
+
+
+    or
+
+struct course    // inner structure
+{
+       char cou_name[20];
+       int duration;
+       float fees;
+};
+struct student     //outer structure
+{
+    int regno;
+    int age;
+    char name[16];
+    struct course C;
+};
+
+int main()
+{
+    struct student S;
+  
+   printf("Enter the regno,age,name\n");
+   scanf("%d%d%s", &S.regno,&S.age,&S.name);
+
+   printf("Enter the course_name,duration,fees\n");
+   scanf("%s%d%f", &S.C.cou_name,&S.C.age,&S.C.name);
+
+   printf("NAME=%s REGNO=%d AGE=%d\n", S.name,S.regno,S.age);
+   printf("COURSE_NAME=%s DURATION=%d FEES=%f\n", S.C.cou_name,S.C.duration,S.C.fees);
+
+return 0;
+}
+-------------------------------------------------------------

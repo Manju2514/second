@@ -1,0 +1,109 @@
+Function pointer :
+-------------------
+Syntax :
+---------
+  datatype (*pointername)(arg list);
+
+Ex:
+----
+void (*p)(); //pointer to the function with no arg and no return type.: function pointer
+
+int (*P)(int,float); //pointer to the function with arg and with return type
+
+void (*p)(int);
+
+---------------------------------------
+//Example - 01: no arg and no return value
+-------------
+#
+void fun();  //function declaration
+
+int main()
+{
+   void (*P)(); //pointer declarartion
+
+   P=fun;  //Assigning fun stack address.
+
+   (*P)(); //calling the function using                   pointer
+return 0;
+}
+
+void fun()
+{
+   printf("Hello Fun\n");
+}
+-----------------------------------------
+//Function pointer with arg and with return type:
+--------------------------------------------
+#
+int sum(int,float); 
+
+int main()
+{
+   int R;
+   int (*Ptr)(int,float);
+
+   Ptr = sum;
+
+   R=(*Ptr)(10,2.3);
+
+   printf("Sum=%d\n",R); //12
+
+return 0;
+}
+
+int sum(int A,float B)
+{
+   return (A+B);
+}
+---------------------------------------------------
+//Array of pointer to the function with arguemnts and with return type.
+
+#
+float sum(int,float);
+float sub(int,float);
+float multi(int,float);
+
+int main()
+{
+   float R;
+   float (*p[3])(int,float);
+   
+   p[0] = sum;
+   p[1] = sub;
+   p[2] = multi;
+
+   R= (*p[0])(10,2.3);
+     printf("Sum=%f\n", R);  //SUM=
+
+   R= (*p[1])(10,2.4);
+     printf("Sub=%f\n", R);
+
+   R= (*p[2])(10,2.5);
+     printf("Multi=%f\n", R);
+
+return 0;
+}
+
+float sum(int A, float B)
+{
+   return (A+B);
+}
+
+float sub(int A, float B)
+{
+   return (A-B);
+}
+
+float multi(int A, float B)
+{
+   return (A*B);
+}
+----------------------------------------------------
+Why pointer? Advantage of pointer
+------------
+-> Indirect Access
+-> Implement call by reference
+-> DMA
+-> Implement Data Structure
+...

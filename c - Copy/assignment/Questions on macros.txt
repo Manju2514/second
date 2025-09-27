@@ -1,0 +1,7 @@
+1.What is Command line arguments
+2. What is variable argument function
+3. Waht is a macro
+4. Diff b/n macro and fun
+   Fun--> more time with less memory
+   macro -->less time with  more memory
+5. Solve 5 puzzles on #define 

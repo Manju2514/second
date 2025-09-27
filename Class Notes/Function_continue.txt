@@ -1,0 +1,231 @@
+#
+int main()
+{
+   
+
+return 0;
+}
+
+
+main() : It is a user defined Function :
+
+    a. Declaration : stdio.h header file
+    b. Calling  : Operating System or RTE (RUN TIME ENVIRONMENT) while executing it 
+                          will call
+    c. Definition : USER
+
+--------------------------------------------------------------
+3. Function with no Arguemnets and with return type.
+
+#
+fun();
+
+int main()
+{
+    int a;
+    a=fun();
+    printf("%d\n", a);
+}
+
+fun()
+{
+   return 10;
+}
+
+o/p:
+-----
+10
+-----------------------------------------------------------
+Function with no Arguements and no return type :
+
+#
+fun();
+
+int main()
+{
+    fun();
+
+return 0;
+}
+
+fun()
+{
+   printf("Hello\n");
+}
+
+-------------------------------------------------------------
+
+#
+int main()
+{
+    printf("Hello\n");
+    main();
+
+return 0;
+}
+
+o/p:
+------
+Stack overflow
+
+---------------------------------------------------------------------------------------
+Recursion :
+-------------
+Calling a function within the same function definition.
+
+The function is termed as Recursive function or circular definition.
+
+  Direct                      In-direct
+-----------                 --------------
+   fun()                       fun1()
+   {                           {
+       fun();                      fun2();
+   }                           }
+                               fun2()
+                               {
+                                   fun1();
+                               }
+
+--------------------------------------------------------------
+
+      Iteration                             Recursion
+   ----------------                     ----------------
+1. Can be achieved by loops        1.Calling the same function
+  Ex: for, while, do-while.        inside a function and                                        controlled by if.
+
+2. used for less amount of data   2. used for huge amount of data 
+
+3. It uses one stack              3. It uses more than one stack or n number stack
+-------------------------------------------------------------
+
+WAP to Factorial of a number using recursion :
+------------------------------------------------
+#
+Fact(int);
+
+int main()
+{
+   int num,fact;
+   printf("ENter the number\n");
+   scanf("%d",&num);
+
+   fact=Fact(num);
+   printf("Factorial number is %d\n", fact);
+
+return 0;
+}
+
+Fact(int N)
+{
+    int A;
+    if(N==1 || N==0)
+    {
+         return 1;
+    }
+    else
+    {
+           A=N*Fact(N-1);
+    }      
+    return A;    
+}
+
+-------------------------------------------------------------
+
+5 Puzzles on Recursion.
+-------------------------------------------------------------
+
+#include<stdio.h>
+
+int main()
+{
+   int a=5;
+
+   if(a--)
+   {
+        printf(%d\n",a);
+        main();
+   }
+
+return 0;
+}
+
+o/p:
+-----
+4 infinites time (Stack overflow)
+
+--------------------------------------------------------------
+
+#include<stdio.h>
+
+int a=5;
+
+int main()
+{
+   
+   if(a--)
+   {
+        printf(%d\n",a);
+        main();
+   }
+
+return 0;
+}
+
+o/p: 4 3 2 1 0 
+
+-------------------------------------------------------------
+#include<stdio.h>
+
+int a=5;
+
+int main()
+{
+   
+   if(--a)
+   {
+        printf(%d\n",a);
+        main();
+   }
+
+return 0;
+}
+
+o/p: 4 3 2 1
+
+------------------------------------------------------------
+#include<stdio.h>
+
+int main()
+{
+   int a=5;
+   if(--a)
+   {
+        printf(%d\n",a);
+        main();
+   }
+
+return 0;
+}
+
+o/p:
+   4 stack overflow.
+
+--------------------------------------------------------------
+
+Theory Assignments : 
+--------------------
+1. What is Function ?
+2. Why or Advantage Function?
+3. Types of Function?
+4. Diff b/n the Call by value and Call by reference
+5. Diff b/n the Actual Parameters and Formal Parameters
+6. Diff b/n the Local and Global Varibales.
+7. Diff b/n the UDF and PDF Functions.
+8. Diff b/n the Iteration and Recursion
+9. What is Circular Definition.
+10. main() is  ________
+11. Default return type of all function ____
+12. A function can carry ___ arguements and return ___ value.
+13. Every c program contain one number of ____
+14. If a function defined without the empty body is called 
+           Dummy function 

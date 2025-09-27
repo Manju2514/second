@@ -1,0 +1,80 @@
+Unions :
+------------
+         It is special data type.
+
+Declaration :
+--------------------
+union unionname
+{
+    datatype variablename1;
+    datatype variablename2;      //Members
+   datatype variablename3;
+    .....
+};
+
+   ex :
+             union student
+             {
+                   int a;
+                   float b;
+                   char c;
+            };
+
+
+
+Definition of Union:
+------------------------------
+union unionname unionvariablename;
+
+ex :
+        union student U1;
+---------------------------------------------------------------------------------
+Diff b/n the structure and union :
+-------------------------------------------
+                                                             #pragma pack(1)
+union student                                      struct student
+{                                                           {
+      int a;         ----> 4                               ---->4
+      float b;      ---->4                                --->4
+      char c;      ---->1                                --->1
+      double d;  ----->8                               ---->8
+};                          --------                      ---------------
+                               8 bytes                             17bytes
+
+
+->Total memory is allocated for      ->Total memory is allocated 
+which member is having larger         sum of all the members.
+size.
+
+->At a time we can access or           ->At a time we can access and   initialised only one member.              initialised all the members.
+----------------------------------------------------------------------------------
+#
+union U
+{
+    int a;
+    float b;
+    char c;
+    double d;
+}
+
+int main()
+{
+     union U U1;
+ 
+     printf("Size=%d\n", sizeof(U1)); //8 bytes
+
+    U1.a=10;
+      printf("A=%d\n", U1.a);
+
+    U1.b=2.3;
+     printf("B=%f\n", U1.b);
+
+   U1.c='A';
+    printf("C=%c\n", U1.c);
+
+    U1.d=2.4;
+    printf("D=%lf\n", U1.d);
+
+return 0;
+}
+----------------------------------------------------------------------------------

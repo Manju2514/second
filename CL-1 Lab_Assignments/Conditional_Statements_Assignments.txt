@@ -1,0 +1,28 @@
+Assignments :
+----------------
+1. WAP to check if a number is positive, negative, or zero.
+2. WAP to check whether a number is divisible by both 3 and 5.
+3. WAP to check whether a number is a 3-digit number.
+4. WAP to check whether a character is an alphabet.
+5. WAP to check if a person is eligible for a senior citizen discount (age ≥ 60).
+6. WAP to check whether a triangle is valid or not using three angles.
+7. WAP to read marks of a student and print “PASS” if marks ≥ 35, otherwise “FAIL”.
+8. WAP to find the absolute value of a number.
+9. WAP to check whether a character is a digit or not.
+10.WAP to read 3 side lengths and check if they can form an equilateral, isosceles, or 
+       scalene triangle.
+11. WAP to read 3 numbers and find the greatest among them using nested if.
+12. WAP to check if a character is alphabetic and, if so, whether it is uppercase or 
+     lowercase.
+13. WAP to check if a number is divisible by 4 and 6 using nested conditions.
+14. WAP to validate login credentials (username & password) using nested if.
+15. WAP to read the age and gender of a person and decide if eligible for a job:
+     ---> If Male & Age 22–60 → Eligible
+     ---> If Female & Age 20–55 → Eligible
+     ---> Else → Not Eligible
+16. WAP to implement a basic calculator using switch (add, sub, mul, div, mod).
+17. WAP to read a weekday number (1 to 7) and print the corresponding day name.
+18. WAP to read a grade character (‘A’, ‘B’, ‘C’, ‘D’, ‘F’) and display performance.
+19. WAP to read a month number and display the number of days (consider Feb = 28).
+20. WAP to read two numbers and an operator (+, -, , /, %) and apply the operation using 
+         switch.

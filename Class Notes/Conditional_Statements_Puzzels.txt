@@ -1,0 +1,222 @@
+1.
+#include <stdio.h>
+int main()
+{
+ int a = 0;
+ if(a = 5)
+ printf("Hello\n");
+ else
+ printf("World\n");
+ return 0;
+}
+2.
+#include <stdio.h>
+int main()
+{
+ int a = 10;
+ if(a > 5)
+ if(a < 15)
+ printf("In\n");
+ else
+ printf("Out\n");
+ return 0;
+}
+3.
+#include <stdio.h>
+int main()
+{
+ int a = 10;
+ if(a > 5)
+ if(a > 15)
+ printf("Yes\n");
+ else
+ printf("No\n");
+ return 0;
+}
+4.
+#include <stdio.h>
+int main()
+{
+ if('A') 
+ printf("Char True\n");
+ else 
+ printf("Char False\n");
+ return 0;
+}
+5.
+#include <stdio.h>
+int main()
+{
+ float f = 0.0;
+ if(f) 
+ printf("Float True\n");
+ else 
+ printf("Float False\n");
+ return 0;
+}
+6.
+#include <stdio.h>
+int main()
+{
+ int a = 5;
+ if(a && a - 5) 
+ printf("Yes\n");
+ else 
+ printf("No\n");
+ return 0;
+}
+7.
+#include <stdio.h>
+int main()
+{
+ int a = 5;
+ if(a || a - 5) 
+ printf("Yes\n");
+ else 
+ printf("No\n");
+ return 0;
+}
+8.
+#include <stdio.h>
+int main()
+{
+ int a = 0;
+ if(a++) 
+ printf("True\n");
+ else 
+ printf("False\n");
+ return 0;
+}
+9.
+#include <stdio.h>
+int main()
+{
+ int x = 10;
+ if(x % 2 == 0)
+ if(x % 5 == 0)
+ printf("Divisible by 2 and 5\n");
+ return 0;
+}
+10.
+#include <stdio.h>
+int main()
+{
+ int x = 3;
+ switch(x % 2)
+ {
+ case 0: printf("Even\n"); break;
+ case 1: printf("Odd\n"); break;
+ }
+ return 0;
+}
+11.
+#include <stdio.h>
+int main()
+{
+ char ch = 'B';
+ switch(ch)
+ {
+ case 'A': printf("A\n"); break;
+ case 'B': printf("B\n");
+ default: printf("Default\n");
+ }
+ return 0;
+}
+12.
+#include <stdio.h>
+int main()
+{
+ switch(0)
+ {
+ case 0: printf("Zero\n");
+ default: printf("Default\n");
+ }
+ return 0;
+}
+13.
+#include <stdio.h>
+int main()
+{
+ int a = 5, b = 10;
+ if(a > 0)
+ if(b > 0)
+ printf("A and B positive\n");
+ else
+ printf("B not positive\n");
+ return 0;
+}
+14.
+#include <stdio.h>
+int main()
+{
+ if(printf("Hello"))
+ printf(" World\n");
+ return 0;
+}
+15.
+#include <stdio.h>
+int main()
+{
+ int a = 5;
+ if(--a == 4)
+ printf("Yes\n");
+ return 0;
+}
+16.
+#include <stdio.h>
+int main()
+{
+ int x = 3;
+ int result = x == 3 ? x + 1 : x - 1;
+ printf("%d\n", result);
+ return 0;
+}
+17.
+#include <stdio.h>
+int main()
+{
+ int a = 5;
+ if(a > 0)
+ ;
+ else
+ printf("Negative\n");
+ printf("Check Done\n");
+ return 0;
+}
+18.
+#include <stdio.h>
+int main()
+{
+ int ch = 65;
+ switch(ch)
+ {
+ case 65:
+ case 66:
+ printf("A or B\n");
+ break;
+ }
+ return 0;
+}
+19.
+#include <stdio.h>
+int main()
+{
+ int x = 2;
+ switch(x * 2)
+ {
+ case 4: printf("Matched 4\n"); break;
+ default: printf("No Match\n");
+ }
+ return 0;
+}
+20.
+#include <stdio.h>
+int main()
+{
+ int x = 1;
+ if(x-- == 1)
+ printf("Yes\n");
+ else
+ printf("No\n");
+ return 0;
+}

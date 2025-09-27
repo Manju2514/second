@@ -1,0 +1,90 @@
+//WAP to reverse the string and check palindrome or not.
+
+#include <stdio.h>
+
+int main()
+{
+    int len,right,left,flag,i;
+    char str[20],rev[20];
+    
+    printf("ENter the string\n");
+    scanf("%s", str);
+
+    printf("\n%s",str);
+    //Find the length
+    for(len=0; str[len]!='\0'; len++); 
+
+    printf("LENGTH = %d\n", len);
+    
+    for(right=0,left=len-1;left>=0; right++,left--)
+    {
+        rev[right]=str[left]; 
+    }
+    rev[right]='\0';
+    
+    
+    printf("REV=%s\n", rev);
+    
+    for(right=0;str[right]!='\0';right++)
+    {
+        if(str[right]==rev[right])
+        {
+            flag=1;
+        }
+        else
+        {
+            flag=0;
+            break;
+        }
+    }
+  
+    if(flag==1)
+      printf("\n%s is palindrome", str);
+    else
+      printf("\n%s is not a palindrome",str);
+    return 0;
+}
+
+-------------------------------------------------------------------------------------------------------
+WAP to find the sum of all +ve numbers :
+
+#
+int main()
+{
+      int i=0,num,n,sum=0;
+ 
+   printf("Enter how many numbers ");
+   scanf("%d", &n);
+
+   for(i=0;i<n;i++)
+  {
+     printf(Enter the number\n");
+     scanf("%d", &num);
+
+       if(num<0)
+      {
+            printf("You have entered -ve number\n");
+            continue;
+      }
+      else
+      {
+           sum=sum+num;
+      }
+  }
+  printf("Sum of all +ve number is %d\n", sum);
+
+return 0;
+}
+------------------------------------------------------------------------------------------------------
+
+lab Assignments :
+--------------------------
+1.  
+1 2 3 4 5 6 8 9 10
+1 2 4 5 7 8 10
+
+Note :
+---------
+1. break : Break is  a keyword , it will exit block/loop
+2. continue : Continue is a keyword , it skips the current iterative value.
+-------------------------------------------------------------------------------------------------------

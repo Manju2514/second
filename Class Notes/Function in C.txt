@@ -1,0 +1,390 @@
+Functions :
+------------
+What?
+Why?
+How?
+
+printf()
+scanf()
+gets()
+puts()
+getchar()
+putchar()
+main()
+
+
+main()
+{
+...
+...
+...
+...
+....
+....
+....
+...
+...
+}
+
+area()
+{
+
+
+
+}
+
+employee()
+{
+
+
+}
+
+student()
+{
+
+
+}
+
+
+What Function :
+------------------
+1. Self Contained Sub program.
+2. Set of statements enclosed in blocks and execute to get desired output.
+
+
+Why Function :Advantage of functions.
+----------------
+1. Modularity ---> Dividing large program into blocks.
+2. Avoids Code duplication.
+3. Code reusability.(Whenever we call the function it will execute same piece of code again and again).
+4. Easy to understand , trace , debug.
+
+
+Types of Functions :
+------------------------
+1. Library/pre-defined/In-built Function :
+        a. Declaration : header file
+        b. call : USER
+        c. Definition : inside header file.
+
+    1. Name and purpose of that function.
+    2. syntax
+    3. header file.
+
+Adv :
+------
+   -> Reduce the source code size.
+   -> Time.
+   -> Portability.
+
+
+2. User Defined Function : UDF
+        a. Declaration : USER
+        b. call : USER
+        c. Definition : USER..
+
+   Two methods :
+   ----------------
+    1. Call by value.
+    2. Call by reference. 
+
+1. Call by value :Calling the function by passing the value of a variable.
+  
+   a. Function with no argument and no return value.
+   b. Function with Argument and With return value.
+   c. Function with argument and no return value.
+   d. Function with no argument and with return value.
+
+
+2. Call by reference : Calling the function by passing the address of a variable. 
+--------------------------------------------------------------
+
+How ?
+-------
+Step-1 :
+---------
+Declaration/prototype
+
+returntype function_name(arguments list);
+
+ex :
+     void fun(); 
+     void fun(int);
+     void fun(int,char,float); 
+     void fun(int,int,int);
+     int  fun();
+     float sum(int,int);
+
+
+Step-2 :
+--------
+call :
+
+function_name(arguments list);
+
+int a=50;
+
+ex :
+     fun();  
+     fun(a);
+     fun(80,'A',4.5);
+     b=fun(10,20,30);
+     b=fun();
+     c=fun(250,100);
+
+
+Step-3 :
+------------
+Definition :
+----------
+
+returntype function_name(arguments)
+{
+
+  //Body of the Function
+
+
+}
+
+Ex:
+------
+int fun(int A,int B,int C)
+{
+   int sum;
+   sum=A+B+C;
+   printf("SUM=%d\n",sum);
+
+   return sum;
+}
+--------------------------------------------------------------
+
+//Example :
+-------------
+
+#
+int main()
+{
+    void fun();  //Declaration
+
+    printf("HELLO\n");
+    fun();      //Calling
+    printf("END OF THE PROGRAM\n");
+
+return 0;
+}
+
+void fun()
+{
+   printf("WELCOME TO FUNCTION BLOCK\n");
+}
+
+o/p:
+----
+HELLO
+WELCOME TO FUNCTION BLOCK
+END OF THE PROGRAM
+
+-------------------------------------------------------------
+//
+
+#
+int main()
+{
+    void fun();  //Declaration
+
+    printf("HELLO\n");   -->1
+    fun();      //Calling
+    printf("BACK TO MAIN FUNCTION\n"); -->3
+    fun();
+    printf("END OF THE PROGRAM\n");-->5
+
+return 0;
+}
+
+void fun()
+{
+   printf("WELCOME TO FUNCTION BLOCK\n"); -->2  -->4
+
+}
+
+o/p:
+-----
+HELLO
+WELCOME TO FUNCTION BLOCK
+BACK TO MAIN FUNCTION
+WELCOME TO FUNCTION BLOCK
+END OF THE PROGRAM
+
+-------------------------------------------------------------
+
+//
+
+
+#
+int main()
+{
+    void fun1();  //Declaration
+    void fun2();
+
+    printf("HELLO\n");   
+    fun1();      //Calling
+    printf("BACK TO MAIN FUNCTION\n"); 
+    fun2();
+    printf("END OF THE PROGRAM\n");
+
+return 0;
+}
+
+void fun1()
+{
+   printf("WELCOME TO 1st FUNCTION BLOCK\n"); 
+
+}
+
+void fun2()
+{
+  printf("WELCOME TO 2nd FUNCTION BLOCK\n"); 
+}
+
+o/p :
+------
+
+
+
+
+#
+void fun1();  //Declaration
+void fun2();
+
+int main()
+{
+    printf("HELLO\n");   
+    fun1();      //Calling
+    printf("BACK TO MAIN FUNCTION\n"); 
+    fun2();
+    printf("END OF THE PROGRAM\n");
+
+return 0;
+}
+
+void fun1()
+{
+   printf("WELCOME TO 1st FUNCTION BLOCK\n"); 
+   fun2(); 
+}
+
+void fun2()
+{
+  printf("WELCOME TO 2nd FUNCTION BLOCK\n"); 
+  fun1();
+}
+
+----------------------------------------------------------------------
+
+//
+
+#
+void fun();
+
+int main()
+{
+   int a=10;
+
+   printf("%d\n",a);  //10
+   fun();
+   printf("%d\n",a);
+
+return 0;
+}
+
+void fun()
+{
+
+ printf("%d\n",a);
+}
+
+o/p :
+------
+SYNTAX ERROR
+
+
+#
+void fun();
+
+int main()
+{
+   int a=10;
+
+   printf("%d\n",a);  //10
+   fun();
+   printf("%d\n",a);
+
+return 0;
+}
+
+void fun()
+{
+ int a=10;
+ printf("%d\n",a);
+ a=a+5;
+}
+
+o/p:
+10
+10
+10
+
+#
+void fun();
+
+int a=10;
+int main()
+{
+   printf("%d\n",a);  //10
+   fun();
+   printf("%d\n",a);
+
+return 0;
+}
+
+void fun()
+{
+ printf("%d\n",a);
+  a=a+5;
+}
+
+o/p:
+-----
+10
+10
+10
+
+#
+int fun();
+int a=20;
+
+int main()
+{
+   int A=10,b;
+   printf("%d\n",a); //10  
+   b=fun();
+   printf("%d\n",b); //15;
+
+return 0;
+}
+
+int fun()
+{
+ int a=10;
+ printf("%d\n",a); 
+ a=a+5;
+
+  return a;
+}
+
+o/p:
+----
+20
+10
+20
+----------------------------------------------------------------------

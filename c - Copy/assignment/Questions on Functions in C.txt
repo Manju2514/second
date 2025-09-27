@@ -1,0 +1,33 @@
+Questions on Functions:
+--------------------------
+1. What is a function
+2. List the types of functions
+3. Adv of Lib functions
+    1. reduces the source code
+    2. portability
+4. Adv of user defined functions
+    1. Avoids code duplication
+    2. reusability of the code
+    3. modularity
+    4. easy to trace, debug and under stand 
+    
+5. Why function?
+   when we want to do the same task again and again but not contineously.
+
+6. Diff b/n local and global variables
+7. Diff b/n actual and formal args
+8. Diff b/n call by value and call by reference
+9. Diff b/n Iteration and recursion
+10. WHat is recursion
+11. A function can carry ________ number of args 
+12. A function can return ______ number of values
+13. main() __________
+14. ___________ calls the main() at ____________ time
+15. Actual args and formal args names can be same/different? YES
+16. Actual args and formal args data type can be different?  NO
+17. CHanges made on formal args will reflect on actual args in call by value method? NO
+18. List the draw backs of call by value method
+    1. CHanges made on formal args will not reflect on actual args 
+    2. cannot return more than one value.
+
+

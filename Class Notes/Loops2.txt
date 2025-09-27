@@ -1,0 +1,302 @@
+//DELAY GENEARTION :
+
+#
+int main()
+{
+
+   int i;
+  
+   for(i=0; i<1000; i++)
+   {
+
+
+   }
+   printf("OUT OF THE LOOP\n");
+
+return 0;
+}
+
+o/p: 
+----
+NO OUTPUT
+
+
+//DELAY GENEARATION
+
+#
+int main()
+{
+
+   int i;
+  
+   for(i=0; i<100; i++)
+   {
+     for(j=0;j<200;j++)
+     {
+ 
+     }
+   }
+
+return 0;
+}
+
+--------------------------------------------------------------
+
+//WAP to find the length of the string using for loop :
+
+#
+int main()
+{
+   int len;
+   char str[20];
+
+   printf("Enter the string\n");
+   scanf("%s", str);
+
+   for(len=0; str[len]!='\0'; len++);
+   
+   printf("%s of the length is %d\n", str ,len);
+
+return 0;
+}
+
+o/p:
+------
+i/p: malayalam
+o/p: malayalam of the length is 9
+------------------------------------------------------------
+
+//WAP to check entered string is palindrome or not.
+
+
+#
+int main()
+{
+    int len,right,left,flag;
+    char str[20];
+
+    printf("ENter the string\n");
+    scanf("%s", &str);
+
+    //Find the length
+    for(len=0; str[len]!='\0'; len++); 
+
+    printf("LENGTH = %d\n", len);
+
+    left=len-1;
+
+    for(right=0; right<len/2; right++,left--)  //right!=left
+    {
+       
+            if(str[right] == str[left])
+            {
+                flag = 1; 
+            } 
+            else
+            {
+               flag = 0;
+               break;
+            }
+       
+    }
+
+    if(flag==1)
+     printf("%s is plaindrome\n", str);
+   else
+     printf("%s is not plaindrome\n", str);
+
+return 0;
+}
+
+
+o/p:
+-----
+i/p : madam
+o/p: madam is a palindrome
+
+i/p: hello
+o/p: hello is not a palindrome.
+
+--------------------------------------------------------------
+Lab Assignments :
+-------------
+1. WAP to reverse the string and check palindrome or not.
+
+
+->Length  -->LOOP1
+->Reverse a string ---> LOOP2
+->Assign NULL  ---> '\0'
+->Compare  ---> LOOP3
+->Check palindrome or not.
+
+2. WAP to count vowels, space ,consonents in a given string.
+
+i/p: HELLO WORLD BYE
+    
+ o/p:  vowles = 4
+       space =  2
+       consents =9 
+
+3.WAP to toggle the letters for given strings :
+ i/p:  BANgloRE
+ o/p:  banGLOre
+--------------------------------------------------------------
+
+do-while :
+-----------
+-> Post tested loop.
+-> Exit restricted loop.
+-> Body of the loop will get execute atleast once.
+
+
+syntax :
+---------
+
+do
+{
+   //body of the loop
+
+}
+while(condition);
+
+
+#
+int main()
+{
+   int i=0;
+
+   do
+   {
+      printf("%d\n", i);
+      i++;
+   }
+   while(i>1);
+
+return 0;
+}
+
+o/p:
+-----
+0
+
+
+#
+int main()
+{
+   int i=0;
+
+   do
+   {
+      printf("%d\n", i);
+      i++;
+   }
+   while(i<10);
+
+return 0;
+}
+
+o/p:
+------
+0 1 2 3 4 5 6 7 8 9  --> 10 times.
+
+
+
+#
+int main()
+{
+   int i=0,radius;
+   float pi=3.14;
+
+   do
+   {
+      printf("ENter the radius\n");
+      scanf("%d", &radius);
+      printf("Area of a circle is :%d\n", pi*radius*radius);
+   }
+   while(radius==0);
+
+return 0;
+}
+
+
+o/p:
+-----
+5
+Area of a circle is : 78.5
+-------------------------------------------------------------
+
+//WAP to convert int to binary: decimal to binary:
+
+5 -->0000 0000 0000.....0101
+
+
+#
+int main()
+{
+   int num, i,var;
+
+   printf("Enter the number\n");
+   scanf("%d", &num);
+
+   for(i=31; i>=0; i--)
+   {
+      var = num & (1<<i); 
+   
+      if(var == 0)
+      {
+          printf("%d",var); //printf("0");
+      }
+      else
+      {
+         printf("%d",var); //printf("1");
+      }
+   }
+
+return 0;
+}
+
+
+o/p:
+-----
+Enter the number 
+5
+0000000000000000000000000000101
+
+--------------------------------------------------------------
+
+#
+int main()
+{
+   int num, i,var,zero_count=0, one_count=0;
+
+   printf("Enter the number\n");
+   scanf("%d", &num);
+
+   for(i=31; i>=0; i--)
+   {
+      var = num & (1<<i); 
+   
+      if(var == 0)
+      {
+          printf("%d",var); //printf("0");
+          zero_count++;
+      }
+      else
+      {
+         printf("%d",var); //printf("1");
+         one_count++;
+      }
+   }
+   
+   printf("\nZero's=%d and One's=%d\n", zero_count,one_count);
+
+return 0;
+}
+
+o/p:
+-----
+Enter the number 
+5
+0000000000000000000000000000101
+Zero's=30 and One's=2
+--------------------------------------------------------------

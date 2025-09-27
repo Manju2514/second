@@ -1,0 +1,203 @@
+2D-Array :
+-----------
+
+datatype array_name[rowsize][colsize];
+
+ 
+ int a[3][4]={1,2,3,4,....12}; 12*4 =>48bytes
+ char a[2][2]={1,2,3,4}; 4*1 => 4bytes
+ float a[3][3]={1,2,3...9}; 9*4 =>36 bytes
+ double a[2][2]={1,2,3,4}; 4*8 =>32 Bytes.
+
+---------------------------------------------
+ int a[3][4] = {1,2,3,....12};
+
+   a   --> 1000 
+   a+0 --> 1000
+   &a  --> 1000 
+   &a[0][0] --> 1000
+   &a[0] --> 1000
+
+   a+0  -->1000
+
+   *(a+0) --> 1000
+----------------------------------------------
+
+#
+int main()
+{
+   int a[3][4]={1,2,3,4,5,6,7,8,9,10,11,12};
+
+   printf("Size=%d\n", sizeof(a));
+
+   printf("%u %u %u %u %u %u\n", a,&a,&a[0],&a[0][0], a+0, *(a+0));
+
+  printf("%u %u %u\n", a+0, a+1, a+2); //1000 1016 1032
+
+ printf("%d %d %d %d\n", a[0][0],*(*(a+0)),*(*((a+0)+1)) ,*(*(a+1)+2));
+
+return 0;
+}
+
+----------------------------------------------
+
+#
+#define row 3
+#define col 3
+
+int main()
+{
+    int array[row][col];
+    int i,j;
+    
+    printf("Enter %d elements\n", row*col);
+    
+    //reading the elements from user
+    for(i=0; i<row; i++)
+    {
+       for(j=0; j<col;j++)
+       {
+           scanf("%d", &array[i][j]);
+       }
+    }
+
+    //Printing the data
+    for(i=0; i<row; i++)
+    {
+       for(j=0; j<col;j++)
+       {
+           printf("%d ", array[i][j]);
+       }
+       printf("\n");
+    }
+
+return 0;
+}
+---------------------------------------------------
+Lab Assignments :
+-------------------
+1. WAP to find the avg of 2-D array .
+2. WAP to print the 2-d array in reverse order.
+3. WAP to find the biggest and smallest of 2D arary.
+4. WAP to find the second biggest and second smallest of 2d array.
+
+
+5. WAP to perform addition , subtarction and multiplication of a matrix.
+
+----------------------------------------------------
+#
+#define r1 3
+#define r2 3
+#define c1 3
+#define c2 3
+
+int main()
+{
+   int a[r1][c1], b[r2][c2], c[r1][c1];
+   int i,j;
+
+ if(r1==r2 && c1==c2)
+ {
+ printf("Enter %d elements for a matrix\n",r1*c1);
+ for(i=0; i<r1;i++)
+ {
+    for(j=0;j<c1;j++)
+    {
+        scanf("%d", &a[i][j]);
+    }
+ }
+
+  printf("Enter %d elements for b matrix\n",r2*c2);
+ for(i=0; i<r2;i++)
+ {
+    for(j=0;j<c2;j++)
+    {
+        scanf("%d", &b[i][j]);
+    }
+ }
+}
+else
+{
+   printf("Matrix cannot be added\n");
+}
+
+  //Addition
+  for(i=0; i<r1;i++)
+ {
+    for(j=0;j<c2;j++)
+    {
+      c[i][j] = a[i][j] + b[i][j];  
+    }
+ }
+
+  printf("Addition of both matrix is :\n");
+  for(i=0; i<r1;i++)
+ {
+    for(j=0;j<c2;j++)
+    {
+      printf("%d ", c[i][j]); 
+    }
+    printf("\n");
+ }
+
+return 0;
+}
+---------------------------------------------------
+
+Passing 2D array to the UDF function : call by           reference
+
+
+#
+#define r 3
+#define c 3
+
+void pass_2D_fun(int *);
+
+int main()
+{
+   int a[r][c];
+   int i,j;
+
+   printf("Enter %d elements\n", r*c);
+   for(i=0;i<r;i++)
+   {
+      for(j=0; j<c;j++)
+      {
+         scanf("%d", &a[i][j]);
+      }
+   }
+
+   printf("Elements are:\n");
+   for(i=0;i<r;i++)
+   {
+      for(j=0; j<c;j++)
+      {
+         printf("%d ",a[i][j]);
+      }
+      printf("\n");
+   }
+   
+   printf("%u %u\n", a,a+1); //1000 1016
+
+   pass_2D_fun(a);
+
+return 0;
+}
+
+void pass_2D_fun(int *a)//warnings
+{
+   int i,j;
+   printf("%u %u\n", a,a+1); //1000 1004
+
+   for(i=0;i<r;i++)
+   {
+      for(j=0; j<c;j++)
+      {
+         //printf("%d ",a[i][j]); //ERROR
+           printf("%d ", *a);
+           a++;
+      }
+      printf("\n");
+   }
+}
+---------------------------------------------------

@@ -1,0 +1,182 @@
+#
+int main()
+{
+     int *p;
+
+     *p=10;
+
+    printf("%d\n", p);
+
+return 0;
+}
+
+o/p:
+-------
+10
+RTE --> Segmentation fault
+-------------------------------------------------------------------------------------------------------
+Call by reference:
+-----------------------------
+#
+void fun(int *);
+
+int main()
+{
+      int a=10;
+     
+      printf("%d\n", a);   //10
+
+      fun(&a); 
+
+     printf("%d\n", a);  //11
+
+return 0;
+}
+
+void fun(int  *P)
+{
+        (*P)++;
+}
+-----------------------------------------------------------------------------------------------------
+
+Call by reference : swap two integers
+
+#
+void fun(int * , int *);
+int main()
+{
+       int a=10,b=5;
+
+      printf("BEFORE : %d %d\n", a,b); //10 5
+
+      swap(&a,&b);
+
+      printf("AFTER : %d %d\n", a,b); //5 10
+
+return 0;
+}
+
+void fun(int *A, int *B)
+{
+      int temp;
+      temp= *A;
+      *A=*B;
+      *B=temp;
+}
+
+-------------------------------------------------------------------------------------------------------
+
+#
+int main()
+{
+      int a=40;
+
+      printf("%d\n", a);    //40
+
+      fun(a);
+  
+     printf("%d\n", a);   //40
+
+return 0;
+}
+
+fun(int  A)
+{
+      A++;
+}
+
+
+#
+int main()
+{
+      int a=40,b=20;
+
+      printf("%d %d\n", a,b);    // 40 20
+
+      fun(a,b);
+  
+     printf("%d %d\n", a,b);   //40 20
+
+return 0;
+}
+
+fun(int  A, int B)
+{
+      int temp;
+      temp=A;
+      A=B;
+      B=temp;
+}
+
+Call by value :
+--------------------------------
+#
+int main()
+{
+      int a=40,b=20;
+
+      printf("%d %d\n", a,b);    // 40 20
+
+      fun(a,&b);
+  
+     printf("%d %d\n", a,b);   //40  40
+
+return 0;
+}
+
+fun(int  A, int *B)
+{
+      int temp;
+      temp=A;
+      A=*B;
+      *B=temp;
+}
+-----------------------------------------------------------------------------------------------------------------
+Drawback :
+---------------------
+1. Changes on made on formal Arguements will not reflect on Actual Arguents in call by value method.
+---------------------------------------------------------------------------------------------------------------
+
+Array of a int pointer
+--------------------------------
+#
+int main()
+{
+        int a=10, b=20, c=30, d=40, e=50;
+        int *p[5]={&a, &b, &c,&d,&e};
+   /*
+       p[0]=&a;
+       p[1]=&b;   */
+
+       for(int i=0; i<5; i++)
+       {
+              printf("%u\n", p[i]);
+       }
+
+        for(int i=0; i<5; i++)
+       {
+              printf("%d\n", *p[i]);
+       }
+return 0;
+}
+
+----------------------------------------------------------------------------------------------------------------
+char pointer :
+----------------------
+
+#
+int main()
+{
+        char *p="ISM";
+
+       printf("%s", p);  //
+
+       p[1]='B';    //invalid  ---> RTE
+
+       scanf("%s", p);   //invalid --> RTE
+ 
+      printf("%s\n", p);    
+
+return 0;
+}
+----------------------------------------------------------------------------------------------------------------

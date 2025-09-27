@@ -1,0 +1,95 @@
+char str[15]="Ansari"; 
+int cou=0;
+
+for(cou=0; str[cou]!='\0';cou++);
+
+string.h
+-------------
+strlen()
+strcpy()
+strncpy()
+strcat()
+strcmp()
+...
+...
+
+
+1. strlen() : is a library function, it will return the len of the string.
+
+    Syntax : 
+   -------------
+          int variablename = strlen(string)
+
+2. strcpy() : is a library function , used to copy one string to another string
+
+    syntax :
+   -------------
+             strcpy(destination str , source str);
+
+3. strncpy() : is a library function , used to copy thr number of strings to                                        another string.
+
+     syntax :
+   --------------
+                strncpy(destination str, source str , n);
+
+4. strcat() : is library function , used to joining two strings.
+
+     syntax:
+    ---------------
+              strcat(str1,str2); //copies string2  0 position to the null position of str1
+
+5. strcmp() : is a library function, used to compare two strings
+
+      syntax :
+     -------------
+       int variablename = strcmp(str1,str2);
+
+NOTE :
+-----------
+     if strcmp() returns 0(Zero) both strings are equal.
+     if strcmp() returns +ve value if str1 > str2  : NOT EQUAL
+     if strcmp() returns -ve value if str1 < str2  : NOT  EQUAL
+
+
+#
+#include<string.h>
+int main()
+{
+      char str[10]="Bangalore", str2[10], str3[10];
+      int result;
+
+      result = strlen(str);
+      printf("Length = %d\n", result);
+
+      strcpy(str2, str);
+      //str[9]='\0';
+      printf("Copied string is %s\n", str2);  //Bangalore
+
+      strncpy(str3, str2 , 5);
+      str3[6] = '\0'; 
+      printf("Copied 5 lines is %s\n", str3);
+
+      strcat(str ,str2);
+      printf("Concatination of a string is %s\n", str);
+
+      result = strcmp(str , str3);
+      if(result == 0)
+         printf("Both strings are equal\n");
+     else
+        printf("Both the strings are not equal\n");
+                
+                    or
+
+      if(strcmp(str,str3) == 0)
+        printf("Both strings are equal\n");
+     else
+        printf("Both the strings are not equal\n");
+
+return 0;
+}
+
+-----------------------------------------------------------------------------------------------------
+Assignments :
+----------------------
+1. WAP to find the length of a string , copy the string , compare the string , concatinate the string , copy n characters  and reverse the string without using inbuilt functions.
+------------------------------------------------------------------------------------------------------

@@ -1,0 +1,16 @@
+Questions on storage classes:
+-----------------------------
+1. Explain the memroy segments
+2. Name all the stoage classes
+3. Name all data types, modifiers, and some keywords
+4. Diff b/n auto and extern
+5. Diff b/n auto and static
+6. Diff b/n extern and static
+7. List the adv and dis adv of register variable
+8. What is volatile variable
+9. How to make the varialbe read only
+10. Default storage class of a local variable is ________.
+11. Default storage class of a function is _____
+12. Default storage class of a function parameter is ________.
+13. Default storage class of a global variable is __________.
+

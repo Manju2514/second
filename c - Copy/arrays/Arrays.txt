@@ -1,0 +1,192 @@
+Arrays :
+-----------
+
+what?
+why?
+how?
+
+What is Array ?
+------------------
+  It is a collection of similar data type , identified with unique name.
+
+why?
+-----
+->Reduce the source code size.
+->It's reducing number of variables.
+...
+..
+
+
+Types of Arrays:
+------------------
+1. single dimensional array [1-D Array]
+2. Two dimensional array [2-D array]
+3. Multi dimensional array [3-D array].
+
+
+Characterstics of Array : RULES
+-------------------------------------
+1. Array occuipes continious memory/Sequential memory.
+2. Size must be fixed during declaration it self.
+   Ex :   int a[];  //invalid
+          int a[5];  //valid.
+3. Size must be in the form of int or char only.
+
+    Ex : int a[5];   //valid
+         int a[2.5]; //invalid
+         int a['A']; //valid
+         int a["a"]; //invalid
+4. Array starts at zero(lower bound) and ends with size-1                 (upper bound)  
+-------------------------------------------------------------
+
+HOW 
+-----
+
+1-D array :
+--------------
+
+ datatype arrayname[size];
+
+
+Ex :  int a[5];   5 integers   * 4 bytes ==> 20 Bytes
+      char a[4];  4 characters * 1 bytes ==> 4 Bytes
+      float a[5]; 5 floating values * 4 bytes ==> 20 bytes
+      double a[3]; 3 double values * 8 bytes ==>24 bytes.
+
+
+
+Method-1:
+----------
+Declare and initiliaze the array elements and print the same.
+
+#
+int main()
+{
+    int a[5]={10,45,67,53,12}; //declare and initialize
+    //int a[5] = {5};  //Zero on GCC , GV on TC
+    //int a[5]=;  //GV
+    
+    for(int i=0; i<5; i++)
+    {
+        printf("%d stored at %u address\n", a[i],&a[i]);
+    }
+
+return 0;
+}
+
+o/p:
+------
+10 stored at 1000 address
+45           1004 address
+..
+..
+..
+-------------------------------------------------------------
+
+Method -02 :
+-------------
+Declare and initiliaze the array elements and print the same.
+
+#
+int main()
+{
+    int array[5];
+ 
+    a[0] = 10;
+    a[1] = 100;
+    a[2] = 43;
+    a[3] = 58;
+    a[4] = 23;
+    a[5] = 78;  //invalid
+
+    for(int i=0; i<5; i++)
+    {
+       printf("%d stored at %u address\n", array[i],&array                   [i]);
+    }
+
+return 0;
+} 
+-------------------------------------------------------------
+Method-03 :
+-----------
+Declare the array and read the array elements and print the same.
+
+
+#
+int main()
+{
+   int array[5];
+   printf("Enter the 5 Elements\n");
+    
+   for(int i=0; i<5; i++)
+   {
+      scanf("%d", &array[i]);  //reading the elements
+   }
+
+   printf("Size=%d bytes\n", sizeof(array));
+
+   printf("Array Elements are:\n");
+   for(int i=0; i<5; i++)
+   {
+     printf("%d stored at %u address\n", array[i],&array                   [i]);  //printing the array elements
+   }
+
+return 0;
+}
+
+-------------------------------------------------------------
+
+#
+int main()
+{
+   int n;
+   printf("Enter the How many Elements\n");
+   scanf("%d" ,&n);
+  
+   int array[n];
+   
+   for(int i=0; i<n; i++)
+   {
+      scanf("%d", &array[i]);  //reading the elements
+   }
+
+   printf("Array Elements are:\n");
+   for(int i=0; i<n; i++)
+   {
+     printf("%d stored at %u address\n", array[i],&array                   [i]);  //printing the array elements
+   }
+
+return 0;
+}
+
+------------------------------------------------------------
+#
+#define size 10;
+
+int main()
+{
+   int array[n];
+   printf("Enter the 5 Elements\n");
+    
+   for(int i=0; i<n; i++)
+   {
+      scanf("%d", &array[i]);  //reading the elements
+   }
+
+   printf("Array Elements are:\n");
+   for(int i=0; i<n; i++)
+   {
+     printf("%d stored at %u address\n", array[i],&array                   [i]);  //printing the array elements
+   }
+   
+return 0;
+}
+
+-------------------------------------------------------------
+Lab Assignments :
+--------------------
+1. WAP to reverse the 1-D array elements.
+2. WAP to find the average of 1-D array elements.
+
+3. WAP to find the biggest and smallest of 1-D array elements.
+4. WAP to find the second biggest and second smallest of 1-D array elements.

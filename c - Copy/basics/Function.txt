@@ -1,0 +1,150 @@
+Function :
+-----------------
+->Self contained Sub program.
+
+-------------------------------------------------------------------------------------------------------
+UDF : USER DEFINED FUNCTION
+-------------------------
+1. Function with Arguments and no return type : Call by value 
+
+#
+void circle(int);
+void rectangle(int , float);
+
+int main()
+{   
+       int radius=3,length=5;
+       float breadth=6.7;
+
+       circle(radius);   //radius --->Actual Arguments/parameters
+       rectangle(length, breadth);
+
+return 0;
+}
+
+void circle(int R)   //R --->Formal/dummy Arguments /parameters
+{
+       float A;
+       A= 3.14*R*R;
+       printf("Area of a circle is %f\n",A);
+       R=6;
+}
+
+void rectangle(int S, float Y) //S and Y --> Formal Arguments
+{
+        float D;
+        D= S*Y;
+         printf("Area of a rectangle is %f\n", D);
+}
+
+------------------------------------------------------------------------------------------------------
+NOTE :
+---------
+->Call by value : Calling the function by passing value of a variable.
+->Actual Arguments and Formal Arguments name can be same --> YES
+->Actual Arguments and Formal Arguments name can be Different --> YES
+->Actual Arguments and Formal Arguments data type can be different  --> NO
+
+->Changes made on formal Arguments will never reflect on Actual arguements in call by 
+value method.
+------------------------------------------------------------------------------------------------------
+Lab Assignments :
+-------------------------------
+Refer the diagram
+------------------------------------------------------------------------------------------------------
+
+2. Function with arguements and with return value.
+
+#
+float circle(int);
+float rectangle(int ,float);
+
+int main()
+{
+     int radius=6, length=8;
+     float breadth = 4.5, result, result1;
+
+     result = circle(radius);
+     printf("Area of a circle is %f\n", result);
+
+     result1 = rectangle(length,breadth);
+     printf("Area of a rectangle is %f\n",result1);
+
+return 0;
+}
+
+float circle(int RAD)
+{
+     float Area;
+    Area= 3.14*RAD*RAD;
+   
+     return Area; 
+   
+}
+
+float rectangle(int LEN , float BRE)
+{
+       float Area;
+       Area = LEN * BRE;
+  
+       return Area;
+}
+
+------------------------------------------------------------------------------------------------------
+Lab Assignments :
+-------------------------------
+Refer the diagram
+-----------------------------------------------------------------------------------------------------
+Note :
+----------
+->return is a keyword, it will return the value from definition function to  calling 
+    function .
+->In Function we can have more than one return statements , but it will return only 
+      one value.
+-----------------------------------------------------------------------------------------------------
+#
+void fun()
+{
+     printf("Hello\n");
+}
+
+int main()
+{
+     fun();
+
+return 0;
+}
+
+o/p: Hello
+
+
+Note :
+----------
+ -> If the definition of the function is Comes before the Calling function then 
+       declaration is optional.
+-----------------------------------------------------------------------------------------------------
+
+#
+
+fun();
+
+int main()
+{
+      int a;
+      a=fun();
+     printf("%d\n",a);
+
+return 0;
+}
+
+fun()
+{
+    return 10;
+}
+
+o/p: 10
+
+
+Note :
+----------
+In C language by default all the function will return integer value , declartion is oprtional.

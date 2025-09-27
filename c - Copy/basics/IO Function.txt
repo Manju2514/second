@@ -1,0 +1,321 @@
+Standard Data Types :
+--------------
+1. int ------------->%d or %i
+2. float ----------->%f
+3. char ------------>%c
+4. double ---------->%lf
+
+Modifiers in C:
+--------------------
+1. short ------->%h
+2. long --------->%ld
+3. signed -------->%d
+4. unsigned ------->%u
+--------------------------------
+IO Function : Input Output Function:
+-------------------------------------
+1. Formatted I/O Function:
+    Ex : printf(), scanf();,
+2. Unformatted I/O Function:
+   Ex : gets(),puts(),getchar(),putchar().
+
+---------------------------------------------------------------
+1. printf() : Is a library function , used to print output on                              monitor.
+
+   Syntax :
+ ------------
+    printf("Format Specifiers",variablename);
+
+2. Scanf() : Is a library function,used to take input from the                         keyboard/USER.
+
+  Synax :
+  --------
+    scanf("Format specifiers", &variablename);
+
+&--->ADDRESS OPERATOR
+------------------------------------------------------------
+NON-INTERCATIVE PROGRAM :
+----------------------------
+#include<stdio.h>
+int main()
+{
+   int Num;   //Declartion.
+
+   printf("%d\n", Num);  //GV(Garbage value)
+
+   num=10;   //Assigning
+
+   printf("NUM=%d\n", Num); //10
+ 
+   num=19;
+
+   printf("Now the num value is=%d\n", Num); //19
+
+return 0;
+}
+--------------------------------------------------------------
+INTERCATIVE PROGRAM :
+------------------------
+#
+int main()
+{
+    int a;  //Declaration
+
+    printf("Enter the number\n"); 
+    scanf("%d",&a); 
+
+    printf("USER Entered number is : %d\n", a);
+
+return 0;
+}
+-------------------------------------------------------------
+NOTE :
+--------
+->When variable is declared and not assinging value the it      holds Garbage value/Junk value.
+->Scanf() will read till the space.
+->Gets() will read along with space till enter key is pressed.
+  * Because it's won't consider the range.
+-------------------------------------------------------------
+Lab Assignment : 
+------------------
+1. WAP to read the Employee details : (Employee_ID,name,gen,sal) and print the same : Both methods.
+2. WAP to read the Students Details :(Student_ID,name,gen,fees) and print the same : Both methods.
+--------------------------------------------------------------
+WAP to read gen and name of that person:
+------------------------------------------
+#
+int main()
+{
+   char gen;
+   char name[20];
+
+   printf("Enter the name\n");
+   scanf("%s", name);
+
+   printf("Enter the gender\n");
+   scanf("%c", &gen);
+
+   printf("Name=%s and Gen=%c\n", name,gen);
+
+return 0;
+}
+
+--------------------------------------------------------------
+2. Unformatted I/O Functions :
+------------------------------------
+1. gets() : is a library Function ,used to read the data from                   the user along with space.
+
+  Syntax :
+ ---------
+     gets(variablename); 
+
+2. puts() : is a library function , used to print the output                  on monitor.
+
+  Syntax :
+  ---------
+    puts(variablename);
+
+3. getchar() : is a library function , used to read the one                       character from the USER.
+
+    Syntax:
+    --------------
+     variablename=getchar();
+
+4. putchar() :is a library function , used to Print the one                    character on the monitor.
+
+  Syntax :
+  -----------
+     putchar(variablename);
+
+-------------------------------------------------------------
+#
+int main()
+{
+   char name[20];
+
+   printf("Enter the name\n");
+   gets(name);
+
+   puts(name);
+
+return 0;
+}
+--------------------------------------------------------------
+#
+int main()
+{
+   char gen;
+
+   printf("Enter the Gen\n");
+   gen=getchar();
+
+   putchar(gen);
+
+return 0;
+}
+-------------------------------------------------------------
+
+
+Opeartors in C:
+------------------
+1. Unary Operators : one operand
+  Ex : + , - , ! , ~ , sizeof...etc
+2. Binary operators : Two operands
+   Ex: +,-,*,/,% , &,|,^,&&,||,>,<,>=,<=,!=,==,=,<<,>> ..etc
+3. Ternary operator :
+     (? :)
+
+Opeartor :
+-----------
+  1. Precendency : Priority
+  2. Associativity : R->L or L->R
+
+--------------------------------------------------------------
+
+Assignment operator : Binary operator : R->L
+-----------------------
+
+ Ex :  int a;
+       a=10;   //valid
+
+       char b;
+       b='A';   //valid
+
+       float c=2.5 //valid
+
+       char name[10]="ISM UNIV";  //valid
+       
+       name="HELLO";  //INVALID
+ 
+       char name[10];
+       name[10]="HELLO"; //INVALID
+
+       name[5]="ISM";  //INVALID
+
+       name[0]='I'; 
+       name[1]='S';    //VALID
+       name[2]='M';
+
+       char name[5]="ISM"; 
+   
+       int a=b=c=10;  //INVALID
+
+       int a,b,c;
+       a=b=c=10;     //VALID
+
+-------------------------------------------------------------
+Arithmatic operator : L->R
+------------------------
+
++
+
+-
+
+*       //BINARY Opeartor.
+
+/
+
+%
+
+------------------------------------------------------------
+
+WAP to calculate sum of two numbers : using third variable
+---------------------------------------
+
+#
+int main()
+{
+    int num1,num2,sum;
+
+    printf("Enter two numbers\n");
+    scanf("%d%d",&num1,&num2);
+
+    sum=num1+num2;
+
+    printf("SUM=%d\n", sum);
+
+return 0;
+}
+
+-----------------------------------------------------------
+WAP to calculate sum of two numbers : without using third variable
+---------------------------------------
+
+#
+int main()
+{
+    int num1,num2;
+
+    printf("Enter two numbers\n");
+    scanf("%d%d",&num1,&num2);
+  
+    printf("SUM=%d\n", num1+num2);
+
+return 0;
+}
+--------------------------------------------------------------
+WAP to calculate sum of two numbers : without using Any  variable
+---------------------------------------
+#
+int main()
+{
+   printf("SUM=%d\n",10+20); //30
+   printf("Diff=%d\n",20-10); //10
+   printf("Mul=%d\n", 10*20); //200
+   printf("Div=%d\n", 20/10); //2
+   printf("Mod=%d\n", 20%10); //0
+
+return 0;
+}
+--------------------------------------------------------------
+//IMPLICIT TYPECASTING :
+----------------------------
+#
+int main()
+{
+    int a,b,c;
+    a=10;
+    b=3;
+
+    c=a/b;
+ 
+    printf("%f\n",c);
+
+return 0;
+}
+
+o/p:
+------
+0.000000
+---------------------------------------
+TYPE-CASTING : TYPE CONVERSION :
+-----------------------------------
+Convert one data type into another data type.
+
+                         Compiler : Implicit typecasting
+                         USER     : Explicit typecasting
+--------------------------------------------------------------
+#
+int main()
+{
+    int a,b;
+    float c;
+    a=10;
+    b=3;
+
+    c=(float)a/b;
+ 
+    printf("%f\n",c);
+
+return 0;
+}
+
+o/p: 3.333333
+--------------------------------------------------------------
+Lab Assignment :
+---------------------
+1. WAP to read the radius and calculate the area of a circle.
+2. WAP to Swap two numbers : 
+   a.Using third variable.
+   b. Without using third variables.
+3. WAP to read 3 subject marks and calculate SUM and Percentage (TYPE CASTING).

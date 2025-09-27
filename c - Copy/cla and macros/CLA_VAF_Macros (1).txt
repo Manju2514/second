@@ -1,0 +1,211 @@
+Little endian and Big endian :
+-------------------------------------
+**WAP to check if processor is little endian or big endian.
+
+Intel,Atmel --->LE
+Motarola   --->BE
+--------------------------------------------------------------------------------
+CLA : Command Line Arguments :
+------------------------------------------
+     passing the arguments to main() during execution time.
+
+Why CLA ?
+---------------------
+  When the arguments are dynamic in nature.
+
+----------------------------------------------------------------------------
+#
+int main(int argc,char *argv[])
+{
+    printf("Number of arguments is %d\n", argc-1); //2
+
+  for(int i=1; i<argc; i++)
+  {
+     printf("%s\n", argv[i]);  
+  }
+
+return 0;
+}
+
+argc -> arg  -> arguments and c -> counter
+argv -> arg  -> arguments and v -> Vector
+----------------------------------------------------------------------------------
+//WAP to toggle letters entered by user from CLA :
+
+#
+int main(int argc, char *argv[])
+{
+      int i,j;
+    printf("Number of arguments is %d\n", argc-1); 
+ 
+      printf("Before toggle :\n");
+      for(i=1;i<argc;i++)
+      {
+           printf("%s\n", argv[i]);
+      }
+
+    for(i=1; i<argc; i++)
+    {
+            for( j=0; j<strlen(argv[j]); j++)
+            {
+                  if(argv[i][j] >='A' && argv[i][j]<='Z')
+                  {
+                          argv[i][j] = argv[i][j]+32;  
+                 }
+                 else
+                  {
+                         argv[i][j] = argv[i][j]-32;   
+                   }
+            
+            }
+           argv[i][j]='\0';
+      }
+           
+     printf("After toggle :\n");
+      for(i=1;i<argc;i++)
+      {
+           printf("%s\n", argv[i]);
+      }
+
+return 0;
+}
+----------------------------------------------------------------------------------
+//Lab Assignment :
+--------------------------
+WAP to calculate the sum of all arguments entered by user from CLA.
+
+i/p:
+--------
+10 20 30
+
+o/p:
+--------
+60
+-------------------------------------------------------------------------------------------------------
+Function with Variable Arguments/Variable Arguments Function(VAF)/ Variadic
+---------------------------------------------------------------------------------------------
+
+#
+#include<stdarg.h>
+
+void fun(int , ...);   //declaration
+
+int main()
+{
+     fun(2, 20,30);
+     fun(3, 20,30,40);
+     fun(10, 1,2,3,4,5,6,7,8,9,10);
+
+return 0;
+}
+
+void fun(int C, ...)
+{
+     int array[C], i,sum=0;
+ 
+     va_list  temp;
+
+     va_start(temp, C);
+
+    for(i=0; i<C; i++)
+    {
+          array[i] = va_arg(temp, int);
+           sum=sum+array[i];
+           printf("%d\n", array[i]);
+    }
+    printf("SUM=%d\n", sum);
+}
+
+Example for VAF :
+----------------------------
+int printf(const char *, ...); //Declaration of printf
+int scanf(const char*, ...); //declaration of scanf()
+
+printf("%d",a);
+printf("%d%d",a,b);
+
+Why VAF?
+--------------------
+      When arguments are dynamic in nature.
+------------------------------------------------------------------------------------------------------
+Macros :
+-------------
+-> Macros are Pre-Processors.
+->Macros are  Constants.
+-> Macros are Replaced/Substitue before compilation.
+
+Ex :
+---------
+#include
+#pragma
+#define
+#if
+#else
+#undef
+...etc
+
+#include<stdio.h>     ==> Header file
+#include "data.h"    ==>USER FILE
+#define : To renaming the constanta value.
+
+Adv:
+--------
+   Speed.
+
+Disadv :
+-----------
+       It will expand the souce code size.
+
+
+Lab Assignments :
+----------------------------
+1. Execute 10 puzzles on Macros.
+2. What enum?
+3. Why Enum?
+4. Execute 10 puzzles on Enum.
+------------------------------------------------------------------------------------------------------
+Bit fields :
+-----------------
+        Reserving the memory in terms of bits for the structure members.(Structure)
+
+struct A
+{
+      int a;            a=5            ==> 0101               3
+      int b;            b=7            ==> 0111               3
+      int c;            c=3             ==> 0111               3
+};                     -------------                           ---------------
+                         12 bytes                                   2 byte
+                       ---------------                          -----------------
+
+struct A
+{
+        unsigned a: 3;
+        unsigned b: 3;
+        unsigned c: 2;
+};
+
+int main()
+{
+        struct A  a;
+
+       printf("SIZE=%d\n", sizeof(a));   //1
+
+       a.a=5;   //15  
+       a.b=7;   //12
+       a.c=3;   //10
+
+       printf("%d %d %d\n", a.a,a.b.a.c);
+
+return 0;
+}
+-----------------------------------------------------------------------------------------------------
+Self Referential Structure :
+-----------------------------------------
+->Structure pointer is pointing to itself.
+-> It is used in dynamic data structures like linked list, satck,queue...etc
+
+struct node
+{
+     int data;
+     struct node *next;
+}n1,n2,n3;

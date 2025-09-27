@@ -1,0 +1,14 @@
+1. WAP to count the number of digits in a given number.
+2. WAP to find the sum of digits of a given number.
+3. WAP to reverse a number using while loop.
+4. WAP to check whether a number is palindrome or not using reverse logic.
+5. WAP to check whether a number is Armstrong number or not.
+6. WAP to find the factorial of a number using a while loop.
+7. WAP to generate Fibonacci series up to n terms using while loop.
+8. WAP to print the multiplication table of a given number (e.g., 7 × 1 to 7 × 10).
+9. WAP to calculate the product of all digits in a number.
+10. WAP to find the largest digit in a given number.
+11. WAP to count how many digits in a number are divisible by 3.
+12. WAP to accept a number and print all its divisors using a while loop.
+13. WAP to calculate the sum of squares of all digits in a given number.
+14. WAP to count and print how many zeros are in a given number.

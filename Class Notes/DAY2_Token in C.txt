@@ -1,0 +1,191 @@
+Regno =101 --->int
+name= "Lokesh" -->Set of character(Strings)
+gender = 'M' -->Character
+fees = 20000.00  -->Float
+-----------------------------------------------------
+Token in C :
+---------------
+1. Constants :(Doesn't change throught the program)
+       *Primary Constants :
+                            *Number :
+                                     *Interger
+                                     *Float
+                            *Character :
+                                     *Single char
+                                     *Set of char(Strings)
+       *Secondary Constants : Array , Pointers, Structure , union...
+------------------------------------------------------------
+1.Number Constants :
+-------------------------
+a. Integer Constants : Whole number
+-------------------------
+   a. Atleast one digit.
+   b. +ve or -ve
+   c. Comma,space,special characters between the digits.
+   d. Size : Depends on Compiler.
+
+      gcc compiler : 4 bytes : 32bits
+      tc compiler  : 2 bytes : 16bits.
+
+  e. Decimal point is not allowed.
+
+   
+    gcc                        tc
+ ---------                  -----------
+1.Size : 4 bytes         1.Size = 2bytes
+2. short int : 2bytes    2. short int : 2bytes
+3. long int : 4 bytes    3. long int : 4 bytes
+
+
+ex : 15,000, 15 0000, 14#000 //INVALID
+     -7 //VALID
+     -4.6 //INVALID
+     14_5 //INVALID
+
+5 ->0101
+-----------------------------------------------------------------
+b. Floating Constants : whole number with Fractional value.
+--------------------------
+  a. Atleast one digit.
+  b. +ve or -ve
+  c. Decimal point is allowed.
+  d. comma,space,special character between the digits .
+  e. Size : 4 bytes
+
+   long float(double) : 8bytes
+   long long float(long double) : 12/16 bytes.
+ 
+ex : 12.5 //VALID
+     4 //VALID 
+
+-----------------------------------------------------------------
+2. Character Constants :
+---------------------------
+ 1 byte ==>8 bits
+
+ *Signed Character : -128 to +127
+ *Unsigned character : 0 to 255
+
+a. Single character :
+   --------------------
+     Enclosed with '' quotes
+
+ex : 'M' //VALID
+     "L" //VALID
+   
+b. Set of character(Strings) :
+   ----------------------------
+     Enclosed with "" quotes.
+
+Ex: "ISM"     //VALID
+    'LOKESH' //INVALID
+
+------------------------------------------------------------------
+Note :
+-------
+ by default compiler will asign NULL('\0') at the end of the string.
+----------------------------------------------------------------
+2. Variables :
+ ---------------
+      To identify the constants in the memory,we use variables with the name and it called variables/Identfiers.
+
+   a. Variable name must begin with characters.
+   b. then it can contain numbers.
+   c. Then it can contain only underscore(_)
+   d. comma,space,special character between the characters .
+
+Ex : name
+     name1
+     ID_1
+     ID_2
+     name 1 //INVALID
+     1name //INVALID
+-----------------------------------------------------------------
+3. Keywords :
+---------------
+  Reserved Words.
+
+32 Keywords.
+
+int ,char ,float,double ----->Standard data types
+signed , unsigned , short , long ------>Modifiers
+if,else,foe,while,case,switch,do-while...etc
+-----------------------------------------------------------------
+Format Specifiers :
+---------------------
+1. int : %d or %i
+2. float : %f
+3. double : %lf
+4. long double : %Lf
+5. char : %c
+6. Strings : %s
+7. short int : %h
+8. long int : %ld
+9.  signed int : %d
+10. Unsigned int : %u
+-----------------------------------------------------------------
+
+#
+int main()
+{
+    int age;     //Declartion
+
+    age=20;     //Initilization/Assigning a value
+ 
+return 0;
+}
+
+        or
+ 
+#
+int main()
+{
+    int age=20;     //Declartion and Assigning
+ 
+return 0;
+}
+
+
+#
+int main()
+{
+    char gen;     //Declartion
+
+    gen='M';     //Initilization/Assigning a value
+ 
+return 0;
+}
+
+#
+int main()
+{
+    char name[7]="LOKESH";
+ 
+return 0;
+}
+
+#
+int main()
+{
+    char name[7];
+
+   name[7]="LOKESH"; //INVALID
+   name="LOKESH";  //VALID  
+ 
+return 0;
+}
+------------------------------------------------------------------
+Data Types :
+-----------------
+1. int
+2. char
+3. float
+4. double
+
+float fee=140000f; //VALID  --->4 bytes 
+-----------------------------------------------------------------
+Assignments :
+---------------
+1. Download the ASCII Table.
+2. Download the range table for all the data types on TC and GCC Compiler.
+3. Note All the keywords in C.

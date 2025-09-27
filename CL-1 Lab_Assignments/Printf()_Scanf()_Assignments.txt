@@ -1,0 +1,39 @@
+//Assignments :
+--------------------
+1. Write a program to declare an integer variable and print its value using printf().
+2. Write a program to declare and assign values to a char and a float, and display them 
+     using printf().
+3. Write a program to declare and initialize the following:
+   int regno , char gender, float marks Use printf() to print all values on separate 
+   lines.
+4. Write a program to input a student's registration number using scanf() and print it
+   using printf().
+5. Write a program to input a character and a float number using scanf(), and display 
+     both using printf().
+6. Write a program to input an employee’s ID (int), Name (string), and Salary (float) 
+     using scanf() and print the same using printf().
+7. Write a program to input a hexadecimal number using scanf("%x", ...) and print it in 
+    decimal format using printf().
+8. Write a program to demonstrate the use of %d, %u, %x, and %o format specifiers with 
+        the same integer value.
+9. Write a program to read three integer values in a single scanf() and print them in a 
+       single printf() statement.
+10. Write a program to read and print a double-precision number using scanf("%lf", ...) 
+      and printf("%lf", ...).
+11. Write a program to input a single character using scanf() and print its ASCII value 
+      using printf().
+12. Write a program to input your name using scanf("%s", ...) and print it using printf().
+13. Write a program to demonstrate how garbage values are displayed if a variable is 
+        declared but not initialized and printed with printf().
+14. Write a program to input a float and a double using scanf() and print them using 
+       printf() with 2 decimal places.
+15. Write a program to input a long integer using scanf("%ld", ...) and print it using 
+       printf().
+16. Write a program to input a short integer using scanf("%hd", ...) and print it using 
+       printf().
+17. Write a program to input multiple types of data: int, char, float, and double, using
+       scanf() and print them using printf().
+18. Write a program that takes your full name using gets() and prints it using puts().
+19. Write a program to input a single character using getchar() and print it using putchar().
+20. Write a program to input a string with spaces using gets() and print the string using
+     printf().

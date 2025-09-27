@@ -1,0 +1,35 @@
+Functions_Assignments :
+---------------------------
+1. Write a function to calculate and print the square of a given integer (call by value).
+2. Write a program to swap two numbers using call by value. Verify if the original values
+    change.
+3. Create a function to find the sum of two integers (arguments, no return type).
+4. Write a function to calculate the area of a triangle (arguments, no return type).
+5. Write a function that takes two integers as input and returns the greater number.
+6. Create a function that takes the principal, rate, and time as arguments and returns 
+      simple interest.
+7. Write a program to find the cube of a given number using a function with arguments and
+    return type.
+8. Write a function that takes a number and returns 1 if it is prime, otherwise 0.
+9. Create a function that checks whether a given year is a leap year or not using 
+multiple return statements.
+10. Write a function to calculate the factorial of a number using a single return 
+      statement.
+11. Write a program where the function greet() is defined before main() and prints 
+            “Hello C World”.
+12. Write a program where the function getNumber() returns an integer value without 
+       specifying the return type explicitly.
+13. Write a program where a function reads a temperature in Celsius from the user and 
+         returns its Fahrenheit equivalent.
+14. Create a function that takes no arguments and returns the perimeter of a rectangle.
+15. Write a function with no arguments and no return type to display the multiplication 
+         table of a given number (input inside the function).
+16. Create a function with no arguments and no return type that prints the first 10 
+           Fibonacci numbers.
+17. Write a function to calculate the sum of digits of a number (arguments and return 
+           type).
+18. Write a function that takes a character as input and checks if it is a vowel or 
+         consonant.
+19. Create a function to calculate the average of N numbers entered by the user.
+20. Write a program using two functions — one to input an array and another to display 
+         it.

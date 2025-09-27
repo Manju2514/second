@@ -1,0 +1,187 @@
+Standard Data Types :
+-----------------------
+1. int ------->Depends on the compiler
+2. float ----> 4 bytes
+3. char --->1 bytes
+4. double ---> 8 bytes
+
+Rule for variables :
+----------------------
+1. Must begin with characater.
+2. then it can contain Number.
+3. Then it can contain underscore(_).
+
+ex: name_1 //valid
+    _name1 //invalid
+
+Keywords :
+-------------
+32 Keywords
+
+--------------------------------------------------------------
+
+int a;  //declaration
+
+a=10;  //assigning
+
+int a=10; //declaration and Assigning
+-------------------------------------------------------------
+Format Specifiers :
+-------------------------
+
+int --> %d or %i
+long int -->%ld
+short int --->%h
+unsigned int --->%u
+Hexadecimal --->%x
+Octal ---->%o
+
+float --->%f
+double --->%lf
+long double-->%Lf
+
+char -->%c
+string(set of char)--->%s
+--------------------------------------------------------------
+Input and Output Function :
+---------------------------
+1. Formatted I/O Function :
+       Ex : printf(),scanf().
+2. Unformatted I/O Function :
+      Ex : gets() , puts(),getchar(), putchar().
+
+
+1. printf() : is a library function , used to print the output                      on the monitor.
+
+   Syntax :
+   -----------
+        printf("Format Specifiers", variablename);
+
+2. scanf() : is a library function , used to read/take the                         input from keyboard/user.
+
+   Syntax :
+   ----------
+        scanf("Format specifiers" , &variablename);
+
+
+& ---->Address Opeartor.
+--------------------------------------------------------------
+//NON-intercative program :
+-----------------------------
+#include<stdio.h>
+
+int main()
+{
+     int num;  //Declartion
+  
+     printf("%d", num);  //GV/JV
+
+     num=10;
+
+     printf("NUM=%d", num);  //NUM=10
+
+     num=34;
+   
+     printf("Now the value of NUM is %d\n",num); //
+
+return 0;
+}
+
+NOTE :
+--------
+1. Whenever u decalre a variable and not assigning value it conatins GV/JV.
+2.Scanf() will read the data upto space.
+3.gets() will read the data along with space and when enter key is pressed it will terminate.
+
+-------------------------------------------------------------
+Intercative Program :
+-----------------------
+#include<stdio.h>
+
+int main()
+{
+   int num;
+   printf("Enter the number\n");
+   scanf("%d", &num);
+
+   printf("Entered number is %d\n", num);
+
+return 0;
+}
+
+--------------------------------------------------------------
+Lab Assignments :
+-------------------
+1. WAP to Read the Employee Details from the user and print the same (Employee_ID , Name , Gen ,Sal) : Non-intercative and intercative.
+2. WAP to read the Students Details from the USER and print the same.(Student_ID, name,Gen,Fees) :Non-intercative and intercative.
+-------------------------------------------------------------
+//WAP to read the gen and name :
+
+#include<stdio.h>
+int main()
+{
+   char gen,name[15];
+
+   printf("Enter the name\n"); 
+   scanf("%s", name);
+
+   printf("Enter the gen\n");
+   scanf("%c", &gen);
+
+   printf("name=%s and GEN=%c\n", name,gen);
+
+return 0;
+}
+--------------------------------------------------------------
+2.Unformatted I/O Function :
+-------------------------------
+1. gets() : is a library Function , used to read the data                (String) from user along with space
+
+   syntax :
+             gets(variablename); 
+
+
+2. puts() : is a library function , used to print the ouyput on the monitor
+
+  Syntax :
+           puts(variablename);
+
+
+3. getchar() : is a library function , used to read the one                    character from the USER.
+
+   Syntax :
+                variablename=getchar();
+
+4. putchar() :is a library function , used to Print the one                    character on the monitor.
+
+
+   Syntax :
+                putchar(variablename);
+--------------------------------------------------------------
+
+#
+int main()
+{
+    char name[20];
+    printf("ENter your name\n");
+    gets(name);
+
+    puts(name);
+
+return 0;
+}
+
+--------------------------------------------------------------
+
+#
+int main()
+{
+   char gen;
+   printf("ENter the GEn\n");
+   gen=getchar();
+
+   putchar(gen);
+
+return 0;
+}
+--------------------------------------------------------------

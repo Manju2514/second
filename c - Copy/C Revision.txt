@@ -1,0 +1,239 @@
+Token In C :
+--------------------
+1. Constants
+2. Keywords
+3. Variables
+
+IO Functions :
+------------------------
+printf("FS",variablename), 
+scanf("FS",&variablename), 
+gets(variablename), 
+puts(variablename), 
+variablename=getchar(), 
+putchar(variablename).
+
+Operators :
+-------------------
+1. Unary 
+         + , -, ++, --,sizeof() , ~, ! .
+2. Binary :
+      +,-,*,/,%, >=,<=,>,<,==,&&,||,&,|,^,<<,>>,= , , etc
+3. Ternary :
+        condition ? expression1 : expression 2 ;
+
+Conditional Statements :
+--------------------------------
+if 
+if else
+nested if
+switch
+
+Control statements :
+--------------------------------
+break : 
+continue : it will skips the current iterative value
+exit :
+goto 
+
+
+diff b/n the = and ==
+main() function is a ________
+who calls the main() _______ RTE (Run time Environment) or OS while execution time.
+
+Iterative statements :
+------------------------------
+Loops 
+Types of loops ?
+ ->Pre-tested
+ ->Post-tested
+
+Name all the storage classes in C?
+auto
+extern
+static
+register
+
+#
+int main()
+{
+     fun();
+     printf("%d", a); //1
+}
+
+fun()
+{
+    static int a=0;
+
+    printf("%d", a);   //0
+     a++;
+}
+-----------------------------------------------------------------------------
+Functions :
+----------------
+->Self contained sub program.
+
+Why function:
+----------------------
+-> Code reusability
+-> Modularity
+-> Easy to understand and debug and trace
+-> Reduce souce code size.
+
+Types of function :
+---------------------------
+1. Pre-defined function.
+           a. Decalartion : header files.
+           b. calling : USER
+           c. Definition : Inside header file.
+
+Advatage :
+         -> Time
+         ->Portabality
+
+2. User defined function.
+          a. Declaration : USER
+          b. calling : USER
+          c. Definition : USER
+ 
+      a. Call by value : Calling the function by passing the value of a variable.
+      b. Call by reaference : Calling the function by passing the Address of a variable.
+
+
+call by value :
+------------------------
+1. Function with Arguments and with return type. : 11
+2. Function with no arguments and no return type. : 00
+3. Function with arguments and no return type. : 10
+4. Function with no arguments and with return type. : 01
+----------------------------------
+Declaration :
+
+return_type function_name(arg list);
+
+ex :  int sum(int,int);
+
+Calling :
+
+  function_name(arg list);
+
+Definition :
+
+return_type function_name(arg list)
+{
+
+
+}
+
+Actual arguments and formal arguments name can be same : YES
+
+Actual arguments and formal arguments name can be diffrent : YES
+
+Actual arguments and formal arguments data type can be same : YES
+
+Actual arguments and formal arguments data type can be diffrent : NO
+
+Change made on formal arguments will not reflect on Actual arguments in Call by value method.
+
+Change made on formal arguments will  reflect on Actual arguments in Call by Reference method.
+-----------------------------------------------------------------------------
+Arrays :
+-------------
+
+int a[5]={10,20,56,67,89};  //valid
+
+int a[]={12,34,67,98,06};  //valid
+
+int a[5]={5};  //5 0 0 0 0 --> GCC //5 GV GV GV GV-->TC
+
+int a[5];     //GV GV GV GV GV
+
+
+datatype array_name[size];
+
+int a[5]={12,13,45,67,89};
+
+ printf("%u.....", a,a+0,a+3, &a[3]);    //1000 1000  1012                                                                        1012 ...
+
+  printf("%d %d", a[0] , a[5], a[3]);  //12   GV  67
+
+  printf("%d....", *(a+0), *(a+4));  //12 89
+-----------------------------------------------------------------------------
+Pointers :
+----------------
+
+
+Why pointer ?
+-------------------
+-> Indirect Access
+-> Implement Call by reference
+-> Implement DMA
+-> Implement Data Structures .
+...
+etc
+
+
+wild pointer : Uninitiliased poiter
+--------------------
+#
+int main()
+{
+     int *p;  //int pointer
+     int a;
+
+     *p=10;
+
+      printf("%d" , *p);
+
+return 0;
+}
+
+o/p:
+-------
+10
+RTE : Segmentation fault
+
+
+#
+int main()
+{
+     void *p;  //void pointer/Generic pointer
+     int a=10;
+     float b=2.3;
+
+      p=&a;
+       printf("%d", (int *)p);  //10
+
+      p=&b;
+       printf("%f", (float *)p);  //2.3
+
+return 0;
+}
+----------------------------------------------------------------------------
+dangling pointer :
+-------------------------
+Pointer is pointing to destroyed memory or ghost address.
+----------------------------------------------------------------------------
+DMA : Dynamic memory Allocation : stdlib.h
+---------
+
+malloc() : Memory allocation
+
+   P= (void *)malloc(n*sizeof(int));
+
+GV
+
+calloc() : Cleaned Allocation
+
+   P=(void *)calloc(n , sizeof(int));
+
+Zero
+
+realloc()
+
+   P=(void *)realloc(P, 5+3);
+
+
+free(P)
+P=NULL;
+----------------------------------------------------------------------------

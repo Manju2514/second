@@ -1,0 +1,383 @@
+Arithmatic opeartors 
+Assignment 
+Increment and Decrement 
+
+#
+int main()
+{
+   int a=10,b;
+ 
+   b= ++a + ++a;
+
+   printf("%d %d\n", a,b);
+
+return 0;
+}
+
+o/p :
+A=12
+B=23 -->TC
+  24 -->GCC
+------------------------------------------------------------
+#
+int main()
+{
+   int a=5;
+
+   printf("%d %d %d %d %d\n", a--,++a,a,--a,a++);
+
+return 0;
+}
+
+  
+o/p :
+ 6 5 5 5 5
+-----------------------------------------------------------
+#
+int main()
+{
+   int a=5;
+
+   printf("%d %d %d %d %d\n",a++,--a,a,++a,a--);
+
+return 0;
+}
+
+o/p:
+   4 5 5 5 5 
+
+-----------------------------------------------------------
+#
+int main()
+{
+   int a=10,b=5;
+
+   printf("%d %d %d %d %d %d %d %d\n",a--,b,++b,--a,a++,b++,a,++a);
+
+return 0;
+}
+
+o/p :
+11 7 7 10 11 5 10 10
+--------------------------------------------------------------
+
+Relational Opeartor : Comparison opeartor : (L->R)
+------------------------
+
+==
+
+>=
+
+<=          //binary opeartor
+
+>
+
+<
+
+!=
+
+
+Note :
+--------
+Result will be TRUE(1) and FALSE(0).
+
+#
+int main()
+{
+
+    int a=10,b=5,c;
+
+    c=a>b;
+
+    printf("%d\n", c);  //1
+
+    c=a<b;
+
+    printf("%d\n", c);  //0
+
+return 0;
+}
+
+#
+int main()
+{
+   int a=10,b=5;
+ 
+   printf("%d\n", a>b);  //1
+   printf("%d\n", a<b);  //0
+   printf("%d\n", a==b); //0
+   printf("%d\n", a>=b); //1
+   printf("%d\n", a<=b); //0
+   printf("%d\n", a!=b); //1
+
+   printf("%d\n", a=b);  //5
+
+   printf("%d\n", 10>5);  //1
+   printf("%d\n", 5==5);  //1
+   printf("%d\n", 'A'==65); //1
+   printf("%d\n", 'A'=='a'); //0
+   printf("%d\n", '0'==48); //1
+}
+
+--------------------------------------------------------------
+
+ A= 10 + 2.3 +'A' + 4.5 + 'S' +100;
+
+
+
+#
+int main()
+{
+   float a=2.3;
+   double b=2.3;
+
+   printf("%d\n", a==b); //0
+
+return 0;
+}
+
+#
+int main()
+{
+   float a=2.5;
+   double b=2.5;
+
+   printf("%d\n", a==b); //1
+
+return 0;
+}
+
+Note :
+float and double are equal when fracational value is in terms of powers of 5.
+
+
+#
+int main()
+{
+   float a=2.3;
+   double b=2.3;
+
+   printf("%d\n", a==2.3f); //1
+
+   printf("%d\n", a==2.3); //0
+
+return 0;
+}
+
+
+"hello"=="ism"; //invalid
+-------------------------------------------------------------
+
+Comma(,) operator : L->R (LOWEST PRIORITY)
+------------------
+binary opeartor 
+
+
+ex :
+       int a,b,c;
+       int a=10,20,30;
+
+#
+int main()
+{
+   int a=10,20,30;
+ 
+   printf("%d\n", a); 
+
+return 0;
+}
+
+o/p: SYNTAX ERROR
+
+
+
+#
+int main()
+{
+   int a;
+   a=10,20,30;
+ 
+   printf("%d\n", a); //10
+
+return 0;
+}
+
+#
+int main()
+{
+   int a;
+   a=(10,20,30);
+ 
+   printf("%d\n", a); //30
+
+return 0;
+}
+
+--------------------------------------------------------------
+Sizeof Operator :
+------------------
+Unary operator 
+
+-> Sizeof is keyword and opeartor.
+-> To finding the size of a variable/ value /data types.
+
+#
+int main()
+{
+   int a=10;
+   char ch='M';
+   float fee=15000;
+   char name[15];
+
+   printf("%d bytes\n", sizeof(a)); //4 bytes
+   printf("%d bytes\n", sizeof(ch)); //1 bytes
+   printf("%d bytes\n", sizeof(fee)); //4 bytes
+
+   printf("%d bytes\n", sizeof(int)); //4 bytes
+   printf("%d bytes\n", sizeof(long int)); //4  bytes
+   printf("%d bytes\n", sizeof(short int)); //2 bytes
+   printf("%d bytes\n", sizeof(unsigned int)); //4 bytes
+   
+   printf("%d bytes\n", sizeof(float)); //4 bytes
+   printf("%d bytes\n", sizeof(double)); //8 bytes
+   printf("%d bytes\n", sizeof(long double)); 12/16 bytes
+
+   printf("%d bytes\n", sizeof(char)); //1 bytes
+   printf("%d bytes\n", sizeof(name)); //15bytes
+
+   printf("%d bytes\n", sizeof('A')); //4
+   printf("%d bytes\n", sizeof(4.5)); //8 bytes
+   printf("%d bytes\n", sizeof(3.6f)); //4 bytes
+
+   //printf("%d bytes\n", sizeof(++a)); //4 bytes
+
+return 0;
+}
+
+-------------------------------------------------------------
+
+Logical Opeartor : L->R : Result : 1/0
+--------------------
+
+&&
+            //Binary opeartor
+||
+
+!   -----> Unary opeator
+
+
+
+Ex :
+      10>50 && 10<50  //0
+
+      10>50 || 10<50  //1
+
+       !0            //1
+    
+   
+NOTE :
+In C language 0 is logically False.
+
+ Ex :
+      !10  -->//0
+      !-2  -->//0
+      !0   -->//1
+
+ 
+   Ex1   EX2    Ex1 && Ex2  Ex1 || Ex2   !Ex1 !Ex2
+
+    0     0         0           0          1    1
+
+    0     1         0           1          1    0
+
+    1     0         0           1          0    1 
+
+    1     1         1           1          0    0
+
+
+
+#
+int main()
+{
+   int a=5,b=3,c=10,d=12;
+
+    c= a>b && c<d;
+  
+    printf("%d\n",c);
+
+return 0;
+} 
+
+
+o/p :
+1
+
+
+#
+int main()
+{
+   int a=5,b=3,c=10,d=12;
+
+    c= a>b || c<d;
+  
+    printf("%d\n",c);
+
+return 0;
+} 
+
+o/p:
+-----
+1
+
+
+#
+int main()
+{
+   int a=5,b=3,c=10,d=12,e;
+
+    e= a<b && c++;
+  
+    printf("%d %d\n",e,c);
+
+    e= a<b || ++c;
+  
+   printf("%d %d\n",e,c);
+
+return 0;
+} 
+
+o/p:
+-----
+0 10
+1 10
+
+
+NOTE :
+-----------
+   When LHS of && is false , RHS will not get Executed.
+   When LHS of || is true , RHS will not get executed.
+
+
+#
+int main()
+{
+    0 && printf("HEllo\n");
+    1 || printf("ISM\n");
+
+return 0;
+}
+
+o/p:
+--------
+NO ERROR NO OUTPUT
+
+
+#
+int main()
+{
+    1 && printf("HEllo\n");
+    0 || printf("ISM\n");
+
+return 0;
+}
+--------------------------------------------------------------
